@@ -284,39 +284,37 @@ app.post("/api/transcripts/", isAuthenticated, sanitizeTranscript, function (req
   });
 
 app.post("/api/budgetings/", isAuthenticated, sanitizeBudgeting, function (req, res, next) {
-    return new Promise(function(resolve, reject){
-        books
-        .findOne( {bookId: req.session.bookId } )
-        .then(async function (err, book) {
-            if (err) return res.status(500).end(err);
-            if (!book) {
-                return res
-                .status(404)
-                .end("Book id:" + req.params.id + " does not exists");
-            }
-            if (book.OwnerId != req.session.username){
-                return res.status(403).end("forbidden");
-            }
+    books
+      .findOne( {bookId: req.session.bookId } )
+      .then(function (err, book) {
+        if (err) return res.status(500).end(err);
+        if (!book) {
+            return res
+              .status(404)
+              .end("Book id:" + req.params.id + " does not exists");
+        }
+        if (book.OwnerId != req.session.username){
+            return res.status(403).end("forbidden");
+        }
 
-            let type = req.body.type;
-            let limit = req.body.limit;
-            //let category = req.body.category;
-            let reset = req.body.reset;
-            let bookId = req.session.bookId;
+        let type = req.body.type;
+        let limit = req.body.limit;
+        //let category = req.body.category;
+        let reset = req.body.reset;
+        let bookId = req.session.bookId;
             
-            const newBudgeting = new budgetings({
-            type,
-            limit,
-            currentAmount: currentAmount || 0,
-            reset,
-            bookId,
-            });
-            await newBudgeting.save(function (err, newBudgeting) {
-                if (err) return res.status(500).json({ error: 'Failed to add the budgeting' });
-            });
+        const newBudgeting = new budgetings({
+          type,
+          limit,
+          currentAmount: currentAmount || 0,
+          reset,
+          bookId,
+        });
+        newBudgeting.save(function (err, newBudgeting) {
+            if (err) return res.status(500).json({ error: 'Failed to add the budgeting' });
             return res.status(201).json(newBudgeting);
         });
-    })
+    });
   });
 
 // Read
@@ -448,51 +446,43 @@ app.post("/api/budgetings/", isAuthenticated, sanitizeBudgeting, function (req, 
 //   });
 
 app.get("/api/budgetings/budget/", function (req, res, next) {
-    return new Promise(function(resolve, reject){
-        budgetings
-        .findOne({ bookId: req.session.bookId, type: "budget" })
-        .sort({ createdAt: 1 })
-        .then(function (err, budget) {
-            if (err) return res.status(500).end(err);
-            return res.json(budget);
-        });
-    })
+    budgetings
+      .findOne({ bookId: req.session.bookId, type: "budget" })
+      .sort({ createdAt: 1 })
+      .then(function (err, budget) {
+        if (err) return res.status(500).end(err);
+        return res.json(budget);
+    });
   });
 
 app.get("/api/budgetings/all/budget/", function (req, res, next) {
-    return new Promise(function(resolve, reject){
-        budgetings
-        .find({ bookId: req.session.bookId, type: "budget" })
-        .sort({ createdAt: 1 })
-        .then(function (err, budgets) {
-            if (err) return res.status(500).end(err);
-            return res.json(budgets);
-        });
-    })
+    budgetings
+      .find({ bookId: req.session.bookId, type: "budget" })
+      .sort({ createdAt: 1 })
+      .then(function (err, budgets) {
+        if (err) return res.status(500).end(err);
+        return res.json(budgets);
+    });
   });
 
 app.get("/api/budgetings/goal/", function (req, res, next) {
-    return new Promise(function(resolve, reject){
-        budgetings
-        .findOne({ bookId: req.session.bookId, type: "goal" })
-        .sort({ createdAt: 1 })
-        .then(function (err, goal) {
-            if (err) return res.status(500).end(err);
-            return res.json(goal);
-        });
-    })
+    budgetings
+      .findOne({ bookId: req.session.bookId, type: "goal" })
+      .sort({ createdAt: 1 })
+      .then(function (err, goal) {
+        if (err) return res.status(500).end(err);
+        return res.json(goal);
+    });
   });
 
 app.get("/api/budgetings/all/goal/", function (req, res, next) {
-    return new Promise(function(resolve, reject){
-        budgetings
-        .find({ bookId: req.session.bookId, type: "goal" })
-        .sort({ createdAt: 1 })
-        .then(function (err, goals) {
-            if (err) return res.status(500).end(err);
-            return res.json(goals);
-        });
-    })
+    budgetings
+      .find({ bookId: req.session.bookId, type: "goal" })
+      .sort({ createdAt: 1 })
+      .then(function (err, goals) {
+        if (err) return res.status(500).end(err);
+        return res.json(goals);
+    });
   });
 
 // Update
@@ -558,41 +548,39 @@ app.get("/api/budgetings/all/goal/", function (req, res, next) {
 //   });
 
 app.patch("/api/budgetings/", isAuthenticated, checkId, checkChangeAmount, function (req, res, next) {
-    return new Promise(function(resolve, reject){
-        books
-        .findOne( {bookId: req.session.bookId } )
-        .then(function (err, book) {
+    books
+      .findOne( {bookId: req.session.bookId } )
+      .then(function (err, book) {
+        if (err) return res.status(500).end(err);
+        if (!book) {
+            return res
+              .status(404)
+              .end("Book id:" + req.params.id + " does not exists");
+        }
+        if (book.OwnerId != req.session.username){
+            return res.status(403).end("forbidden");
+        }
+        budgetings.find({}, function (err, budgetings) {
             if (err) return res.status(500).end(err);
-            if (!book) {
-                return res
-                .status(404)
-                .end("Book id:" + req.params.id + " does not exists");
-            }
-            if (book.OwnerId != req.session.username){
-                return res.status(403).end("forbidden");
-            }
-            budgetings.find({}, function (err, budgetings) {
-                if (err) return res.status(500).end(err);
-                budgetings.forEach(async function (err, budgeting){
-                    budgeting.currentAmount = budgeting.currentAmount + req.body.changeAmount;
-                    await budgeting.save(function (err, updatedBudgeting) {
-                        if (err) return res.status(500).end(err);
-                        res.json(updatedBudgeting);
-                    });
+            budgetings.forEach(function (err, budgeting){
+                budgeting.currentAmount = budgeting.currentAmount + req.body.changeAmount;
+                budgeting.save(function (err, updatedBudgeting) {
+                    if (err) return res.status(500).end(err);
+                    res.json(updatedBudgeting);
                 });
             });
         });
-    })
+    });
 });
 
 cron.schedule('0 0 * * *', async () => {
     budgetings.find({}, function (err, budgetings) {
         if (err) return res.status(500).end(err);
-        budgetings.forEach(async function(budgeting){
+        budgetings.forEach(function(budgeting){
             const date = newDate();
             if((budgeting.type == "monthly" && date.getDate() == 1) || (budgeting.type == "yearly" && date.getDate() == 1 && date.getMonth() == 0)){
                 budgeting.currentAmount = 0;
-                await budgeting.save(function (err, updatedBudgeting) {
+                budgeting.save(function (err, updatedBudgeting) {
                     if (err) return res.status(500).end(err);
                     res.json(updatedBudgeting);
                 });
@@ -634,29 +622,27 @@ cron.schedule('0 0 * * *', async () => {
 //   });
 
 app.delete("/api/budgets/:id/", isAuthenticated, checkId, function (req, res, next) {
-    return new Promise(function(resolve, reject){
-        books
-        .findOne( {bookId: req.session.bookId } )
-        .then(function (err, book) {
-            if (err) return res.status(500).end(err);
-            if (!book) {
-                return res
-                .status(404)
-                .end("Book id:" + req.params.id + " does not exists");
-            }
-            if (book.OwnerId != req.session.username){
-                return res.status(403).end("forbidden");
-            }
-            budgetings
-            .deleteOne({ _id: req.params.id })
-            .then(function(deletedBudgetting){
-                return res.json(deletedBudgetting);
-            })
-            .catch(function(){
-                return res.status(500).json({ error: 'Failed to delete the budgeting' });
-            })
-        });
-    })
+    books
+      .findOne( {bookId: req.session.bookId } )
+      .then(function (err, book) {
+        if (err) return res.status(500).end(err);
+        if (!book) {
+            return res
+              .status(404)
+              .end("Book id:" + req.params.id + " does not exists");
+        }
+        if (book.OwnerId != req.session.username){
+            return res.status(403).end("forbidden");
+        }
+        budgetings
+          .deleteOne({ _id: req.params.id })
+          .then(function(deletedBudgetting){
+            return res.json(deletedBudgetting);
+        })
+          .catch(function(){
+            return res.status(500).json({ error: 'Failed to delete the budgeting' });
+        })
+    });
   });
 
 
