@@ -31,18 +31,18 @@ mongoose.connect(uri, {
   .then(() => console.log("MongoDB connected successfully"))
   .catch((err) => console.error("MongoDB connection error:", err));
 
+const transcripts = mongoose.model('tarnscripts', {
+    amount: { type: Number, required: true },
+    name: { type: String, required: true },
+    category: { type: String, required: true },
+    bookId: { type: mongoose.Schema.Types.ObjectId, ref: 'books' },
+  });
+
 const budgetings = mongoose.model('budgetings', {
     type: { type: String, required: true },
     limit: { type: Number, required: true },
     currentAmount: { type: Number, default: 0 },
     reset: { type: String, required: true },
-    bookId: { type: mongoose.Schema.Types.ObjectId, ref: 'books' },
-  });
-
-const transcripts = mongoose.model('tarnscripts', {
-    amount: { type: Number, required: true },
-    name: { type: String, required: true },
-    category: { type: String, required: true },
     bookId: { type: mongoose.Schema.Types.ObjectId, ref: 'books' },
   });
 
@@ -284,7 +284,19 @@ app.post("/api/transcripts/", isAuthenticated, sanitizeTranscript, function (req
   });
 
 app.post("/api/budgetings/", isAuthenticated, sanitizeBudgeting, function (req, res, next) {
-    books
+  if (!("type" in req.body))
+    return res.status(400).end("type is missing");
+  if (!("limit" in req.body))
+    return res.status(400).end("limit of budget / target of goal is missing");
+  if (!("refresh" in req.body))
+    return res.status(400).end("refresh type is missing");
+  let type = req.body.type;
+  let limit = req.body.limit;
+  //let category = req.body.category;
+  let reset = req.body.reset;
+  let bookId = req.session.bookId;
+  
+  books
       .findOne( {bookId: req.session.bookId } )
       .then(function (err, book) {
         if (err) return res.status(500).end(err);
@@ -296,12 +308,6 @@ app.post("/api/budgetings/", isAuthenticated, sanitizeBudgeting, function (req, 
         if (book.OwnerId != req.session.username){
             return res.status(403).end("forbidden");
         }
-
-        let type = req.body.type;
-        let limit = req.body.limit;
-        //let category = req.body.category;
-        let reset = req.body.reset;
-        let bookId = req.session.bookId;
             
         const newBudgeting = new budgetings({
           type,
@@ -548,7 +554,9 @@ app.get("/api/budgetings/all/goal/", function (req, res, next) {
 //   });
 
 app.patch("/api/budgetings/", isAuthenticated, checkId, checkChangeAmount, function (req, res, next) {
-    books
+  if (!("changeAmount" in req.body))
+    return res.status(400).end("amount for update is missing");  
+  books
       .findOne( {bookId: req.session.bookId } )
       .then(function (err, book) {
         if (err) return res.status(500).end(err);
