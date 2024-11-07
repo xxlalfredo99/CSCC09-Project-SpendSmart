@@ -1,0 +1,50 @@
+
+.sidebar {
+    width: 20%;
+    max-width: 15rem;
+    background-color: #f2f2f2;
+    position: fixed;
+    height: 100%;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  .logoSection {
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  
+  .logo {
+    width: 80%;
+    margin-bottom: 0.5rem;
+  }
+  
+  .welcomeMessage h2 {
+    font-size: 1.5rem;
+    color: #5177a4;
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
+  
+  .menu button {
+    background: none;
+    border: none;
+    font-size: 1rem;
+    color: #5177a4;
+    text-align: left;
+    padding: 0.5rem 0;
+    cursor: pointer;
+    width: 100%;
+  }
+  
+  .logoutButton {
+    background: none;
+    border: none;
+    font-size: 1rem;
+    color: #5177a4;
+    cursor: pointer;
+    padding-top: 0.5rem;
+  }

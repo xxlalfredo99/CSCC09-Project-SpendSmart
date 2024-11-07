@@ -1,0 +1,214 @@
+
+.expenseTracking {
+  padding: 2rem;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f9f9f2;
+  border: 0.2rem solid #c1d4c9;
+  border-radius: 1rem;
+  margin: 1rem auto;
+  width: 90%;
+  max-width: 50rem;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.dropdown {
+  position: relative;
+  margin-bottom: 1rem;
+  width: 100%;
+  max-width: 16rem;
+  align-self: center;
+}
+
+.dropdownButton {
+  display: flex;
+  align-items: center;
+  background-color: #eaeaea;
+  padding: 0.75rem 1rem;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #4a4a4a;
+  border: none;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  width: 100%;
+}
+
+.dropdownIcon {
+  width: 1rem;
+  height: 1rem;
+  margin-left: 0.5rem;
+}
+
+.dropdownContent {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #eaeaea;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0;
+  width: 100%;
+  max-width: 16rem;
+  box-shadow: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+.dropdownContent p {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #4a4a4a;
+  cursor: pointer;
+}
+
+.dropdownContent p + p {
+  border-top: 0.15rem solid #C9E9D2;
+  margin: 0 1rem;
+}
+
+.dropdownContent p:hover {
+  background-color: #dcdcdc;
+}
+
+/* Category buttons grid layout */
+.categoryButtons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.categoryButton {
+  background-color: #ffffff;
+  border: 0.15rem solid #cfcfcf;
+  border-radius: 50%;
+  width: 6rem;
+  height: 6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  text-align: center;
+  cursor: pointer;
+  color: #4a4a4a;
+}
+
+.expenseInputSection,
+.keypadSection {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background-color: #FFF7D1;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  width: 100%;
+  max-width: 45rem;
+  box-sizing: border-box;
+  flex-grow: 1;
+  margin-bottom: 2rem;
+}
+
+.input {
+  flex: 1;
+  padding: 0.75rem;
+  font-size: 1.2rem;
+  border: 0.1rem solid #d3d3d3;
+  border-radius: 0.5rem;
+  width: 100%;
+}
+
+.amountDisplay {
+  font-size: 1.7rem;
+  font-weight: bold;
+  color: #4a4a4a;
+  flex-basis: auto;
+}
+
+.receiptButton {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.receiptButton .icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  width: 60%;
+}
+
+.keypadButton {
+  font-size: 1.5rem;
+  padding: 1.5rem;
+  border: 0.1rem solid #d3d3d3;
+  background-color: #ffffff;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  color: #4a4a4a;
+  width: 100%;
+  height: 100%;
+}
+
+.backspaceButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0.1rem solid #d3d3d3;
+  background-color: #ffffff;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  width: 100%;
+  height: 100%;
+}
+
+.backspaceButton .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.dateSubmitColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  justify-content: flex-start;
+  width: 35%;
+}
+
+.dateInput {
+  padding: 0.75rem;
+  font-size: 1.2rem;
+  border: 0.1rem solid #d3d3d3;
+  border-radius: 0.5rem;
+  width: 100%;
+  text-align: center;
+}
+
+.submitButton {
+  background-color: #ffcccc;
+  color: #4a4a4a;
+  border: 0.1rem solid #d3d3d3;
+  padding: 0.75rem 1.5rem;
+  font-size: 1.2rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  align-self: flex-start;
+  width: 100%;
+}
+
+.submitMessage {
+  text-align: center;
+  color: #ff9999;
+  font-size: 1.2rem;
+  margin-top: 1rem;
+}
