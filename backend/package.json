@@ -5,7 +5,7 @@
   "scripts": {
     "prod": "node app.mjs",
     "dev": "nodemon app.mjs",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "npx mocha",
     "format": "prettier --write ."
   },
   "keywords": [],
@@ -28,5 +28,10 @@
     "passport-local": "^1.0.0",
     "sharp": "^0.33.5",
     "tesseract.js": "^5.1.1"
+  },
+  "devDependencies": {
+    "chai": "^5.1.1",
+    "chai-http": "^5.1.1",
+    "mocha": "^10.7.3"
   }
 }
