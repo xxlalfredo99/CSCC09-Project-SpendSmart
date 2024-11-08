@@ -1,7 +1,6 @@
 import express from 'express';
 import session from 'express-session';
 import dotenv from 'dotenv';
-import mongoose from './config/db.mjs';
 import authRoutes from './routes/auth.mjs';
 import transactionRoutes from './routes/transaction.mjs';
 import bookRoutes from './routes/books.mjs';
@@ -32,7 +31,7 @@ app.use(passportConfig.session());
 app.use('/auth', authRoutes);
 app.use('/api/transactions', transactionRoutes);
 app.use('/api/books', bookRoutes);
-app.use('/api/budgets', budgetRoutes);
+app.use('/api/budgetings', budgetRoutes);
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {

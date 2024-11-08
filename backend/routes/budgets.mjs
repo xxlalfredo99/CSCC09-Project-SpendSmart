@@ -9,7 +9,7 @@ router.get('/budgets', isAuthenticated, getBudgets);
 router.get('/budgets/one', isAuthenticated, getBudget);
 router.get('/goals', isAuthenticated, getGoals);
 router.get('/goals/one', isAuthenticated, getGoal);
-router.patch('/update', isAuthenticated, updateBudgetingsAmount);
+router.patch('/', isAuthenticated, updateBudgetingsAmount);
 router.delete('/:budgetingId', isAuthenticated, deleteBudgeting);
 
 export default router;
