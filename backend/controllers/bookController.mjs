@@ -8,6 +8,7 @@ export const createBook = async (req, res) => {
     if (!("userId" in req.body))
       return res.status(400).end("userId is missing");
     const userId = req.body.userId;
+    const bookName = req.body.bookName;
 
     const existingBook = await Book.findOne({ bookName: bookName, ownerId: userId });
 
