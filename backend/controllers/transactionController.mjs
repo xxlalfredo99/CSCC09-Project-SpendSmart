@@ -1,5 +1,5 @@
-import Transaction from '../models/Transaction.js';
-import Book from '../models/Book.js';
+import Transaction from '../models/Transaction.mjs';
+import Book from '../models/Book.mjs';
 
 export const createTransaction = async (req, res) => {
   try {
