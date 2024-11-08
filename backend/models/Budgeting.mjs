@@ -1,7 +1,6 @@
 import mongoose from 'mongoose';
 
 const budgetingSchema = new mongoose.Schema({
-  budgetId: { type: String, unique: true, required: true },
   budgetType: { type: String, required: true },
   savingGoal: { type: String },
   goalAmount: { type: Number },
