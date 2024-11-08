@@ -6,7 +6,7 @@ const router = express.Router();
 
 router.post('/', isAuthenticated, createBook);
 router.get('/', isAuthenticated, getUserBooks);
-router.post('/:bookId', isAuthenticated, chooseUserBook);
+router.get('/:bookId', isAuthenticated, chooseUserBook);
 router.delete('/:bookId', isAuthenticated, deleteBook);
 
 export default router;
