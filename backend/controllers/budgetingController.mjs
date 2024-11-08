@@ -1,0 +1,170 @@
+import Budgeting from '../models/Budgeting.mjs';
+import Book from '../models/Book.mjs';
+
+export const createBudgeting = async (req, res) => {
+  try {
+    if (!("budgetingType" in req.body))
+      return res.status(400).end("budgeting type is missing");
+    if (!("goalAmount" in req.body))
+      return res.status(400).end("limit of budget / target of goal is missing");
+    let refreshTime = 'Never';
+    if (("refreshTime" in req.body))
+      refreshTime = req.body.refreshTime;
+    let budgetingType = req.body.budgetingType;
+    let goalAmount = req.body.goalAmount;
+
+    if (!("relatedBookId" in req.body))
+      return res.status(400).end("relatedBookId is missing");
+    if (!("userId" in req.body))
+      return res.status(400).end("userId is missing");
+    const relatedBookId = req.body.relatedBookId;
+    const userId = req.body.userId;
+    const book = await Book.findById(relatedBookId);
+    if (!book) {
+      return res.status(404).json({ message: 'Book not found' });
+    }
+    if (book.ownerId != userId){
+      return res.status(403).end("forbidden");
+    }
+    
+    const newBudgeting = new Budgeting({
+      budgetingType: budgetingType,
+      goalAmount: goalAmount,
+      refreshTime: refreshTime,
+      relatedBookId: req.session.bookId,
+    });
+    await newBudgeting.save();
+    res.status(201).json(newBudgeting);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+export const getBudgets = async (req, res) => {
+  try {
+    if (!("relatedBookId" in req.body))
+      return res.status(400).end("relatedBookId is missing");
+    const relatedBookId = req.body.relatedBookId;
+    const book = await Book.findById(relatedBookId);
+    if (!book) {
+      return res.status(404).json({ message: 'Book not found' });
+    }
+
+    const budgets = await Budgeting.find({ relatedBookId: relatedBookId, budgetingType: "Budget" }).sort({ createdAt: 1 });
+    res.json(budgets);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+export const getBudget = async (req, res) => {
+  try {
+    if (!("relatedBookId" in req.body))
+      return res.status(400).end("relatedBookId is missing");
+    const relatedBookId = req.body.relatedBookId;
+    const book = await Book.findById(relatedBookId);
+    if (!book) {
+      return res.status(404).json({ message: 'Book not found' });
+    }
+    
+    const budget = await Budgeting.findOne({ relatedBookId: relatedBookId, budgetingType: "Budget" }).sort({ createdAt: 1 });
+    res.json(budget);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+export const getGoals = async (req, res) => {
+  try {
+    if (!("relatedBookId" in req.body))
+      return res.status(400).end("relatedBookId is missing");
+    const relatedBookId = req.body.relatedBookId;
+    const book = await Book.findById(relatedBookId);
+    if (!book) {
+      return res.status(404).json({ message: 'Book not found' });
+    }
+
+    const goals = await Budgeting.find({ relatedBookId: relatedBookId, budgetingType: "Goal" }).sort({ createdAt: 1 });
+    res.json(goals);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+export const getGoal = async (req, res) => {
+  try {
+    if (!("relatedBookId" in req.body))
+      return res.status(400).end("relatedBookId is missing");
+    const relatedBookId = req.body.relatedBookId;
+    const book = await Book.findById(relatedBookId);
+    if (!book) {
+      return res.status(404).json({ message: 'Book not found' });
+    }
+
+    const goal = await Budgeting.findOne({ relatedBookId: relatedBookId, budgetingType: "Goal" }).sort({ createdAt: 1 });
+    res.json(goal);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+export const updateBudgetingsAmount = async (req, res) => {
+  try {
+    if (!("changeAmount" in req.body))
+      return res.status(400).end("amount for update is missing");  
+    if (!("relatedBookId" in req.body))
+      return res.status(400).end("relatedBookId is missing");
+    if (!("userId" in req.body))
+      return res.status(400).end("userId is missing");
+    const relatedBookId = req.body.relatedBookId;
+    const userId = req.body.userId;
+    const book = await Book.findById(relatedBookId);
+    if (!book) {
+      return res.status(404).json({ message: 'Book not found' });
+    }
+    if (book.ownerId != userId){
+      return res.status(403).end("forbidden");
+    }
+
+    const budgetings = await Budgeting.find({ relatedBookId: relatedBookId }).sort({ createdAt: 1 });
+    budgetings.forEach(async function (budgeting){
+      if (budgeting.budgetType == "Budget"){
+        budgeting.currentAmount = budgeting.currentAmount + req.body.changeAmount;
+      }
+      else{
+        budgeting.currentAmount = budgeting.currentAmount + req.body.changeAmount;
+      }
+      await budgeting.save();
+    });
+    return res.json("Update Completed");
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+export const deleteBudgeting = async (req, res) => {
+  try {
+    if (!("relatedBookId" in req.body))
+      return res.status(400).end("relatedBookId is missing");
+    if (!("userId" in req.body))
+      return res.status(400).end("userId is missing");
+    const relatedBookId = req.body.relatedBookId;
+    const userId = req.body.userId;
+    const book = await Book.findById(relatedBookId);
+    if (!book) {
+      return res.status(404).json({ message: 'Book not found' });
+    }
+    if (book.ownerId != userId){
+      return res.status(403).end("forbidden");
+    }
+
+    const budgetingId = req.params.budgetingId;
+    const budgeting = await Budgeting.findByIdAndDelete(budgetingId);
+    if (!budgeting) {
+      return res.status(404).json({ message: 'Budgeting not found' });
+    }
+    res.status(200).json({ message: 'Budgeting deleted successfully' });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
