@@ -7,11 +7,11 @@ export const createBudgeting = async (req, res) => {
       return res.status(400).end("budgeting type is missing");
     if (!("goalAmount" in req.body))
       return res.status(400).end("limit of budget / target of goal is missing");
-    let refreshTime = 'Never';
-    if (("refreshTime" in req.body))
-      refreshTime = req.body.refreshTime;
+    if (!("refreshTime" in req.body))
+      return res.status(400).end("type for refresh time is missing");
     let budgetingType = req.body.budgetingType;
     let goalAmount = req.body.goalAmount;
+    let refreshTime = req.body.refreshTime;
 
     if (!("relatedBookId" in req.body))
       return res.status(400).end("relatedBookId is missing");
@@ -31,10 +31,10 @@ export const createBudgeting = async (req, res) => {
       budgetingType: budgetingType,
       goalAmount: goalAmount,
       refreshTime: refreshTime,
-      relatedBookId: req.session.bookId,
+      relatedBookId: relatedBookId,
     });
     await newBudgeting.save();
-    res.status(201).json(newBudgeting);
+    res.status(201).json({ newBudgeting });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -50,8 +50,8 @@ export const getBudgets = async (req, res) => {
       return res.status(404).json({ message: 'Book not found' });
     }
 
-    const budgets = await Budgeting.find({ relatedBookId: relatedBookId, budgetingType: "Budget" }).sort({ createdAt: 1 });
-    res.json(budgets);
+    const budgets = await Budgeting.find({ relatedBookId: relatedBookId, budgetingType: "Budget" }).sort({ dateCreated: 1 });
+    res.json({ budgets });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -67,8 +67,8 @@ export const getBudget = async (req, res) => {
       return res.status(404).json({ message: 'Book not found' });
     }
     
-    const budget = await Budgeting.findOne({ relatedBookId: relatedBookId, budgetingType: "Budget" }).sort({ createdAt: 1 });
-    res.json(budget);
+    const budget = await Budgeting.findOne({ relatedBookId: relatedBookId, budgetingType: "Budget" }).sort({ dateCreated: 1 });
+    res.json({ budget });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -84,8 +84,8 @@ export const getGoals = async (req, res) => {
       return res.status(404).json({ message: 'Book not found' });
     }
 
-    const goals = await Budgeting.find({ relatedBookId: relatedBookId, budgetingType: "Goal" }).sort({ createdAt: 1 });
-    res.json(goals);
+    const goals = await Budgeting.find({ relatedBookId: relatedBookId, budgetingType: "Goal" }).sort({ dateCreated: 1 });
+    res.json({ goals });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -101,8 +101,8 @@ export const getGoal = async (req, res) => {
       return res.status(404).json({ message: 'Book not found' });
     }
 
-    const goal = await Budgeting.findOne({ relatedBookId: relatedBookId, budgetingType: "Goal" }).sort({ createdAt: 1 });
-    res.json(goal);
+    const goal = await Budgeting.findOne({ relatedBookId: relatedBookId, budgetingType: "Goal" }).sort({ dateCreated: 1 });
+    res.json({ goal });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -126,17 +126,19 @@ export const updateBudgetingsAmount = async (req, res) => {
       return res.status(403).end("forbidden");
     }
 
-    const budgetings = await Budgeting.find({ relatedBookId: relatedBookId }).sort({ createdAt: 1 });
+    const budgetings = await Budgeting.find({ relatedBookId: relatedBookId }).sort({ dateCreated: 1 });
     budgetings.forEach(async function (budgeting){
       if (budgeting.budgetType == "Budget"){
-        budgeting.currentAmount = budgeting.currentAmount + req.body.changeAmount;
+        if (changeAmount < 0){
+          budgeting.currentAmount = budgeting.currentAmount - req.body.changeAmount;
+        }
       }
       else{
         budgeting.currentAmount = budgeting.currentAmount + req.body.changeAmount;
       }
       await budgeting.save();
     });
-    return res.json("Update Completed");
+    return res.json({ message: "Update Completed" });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
