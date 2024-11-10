@@ -1,4 +1,5 @@
 import  React, { useState, useEffect } from 'react';
+import styles from '../styles/Budgeting.module.css';
 
 import { AddBudgetingForm } from '../components/AddBugetingForm.js';
 import { BudgetingBars } from "../components/Budgeting.js"
@@ -28,15 +29,17 @@ const Budgeting = () => {
   }
 
   return (
-    <>
-      <button onClick={handleAddButtonClick}>
+    <div className={styles.budgeting}>
+      <button className={styles.rectangle36} onClick={handleAddButtonClick}>
         {showAddBudgetingForm ? "Back": "Add a budget/goal"}
       </button>
       {showAddBudgetingForm && 
         <AddBudgetingForm addBudgeting ={(budgetingType, goalAmount, refreshTime, relatedBookId, userId)=>addBudgeting(budgetingType, goalAmount, refreshTime, relatedBookId, userId).then(refreshBudgetAndGoal)}/>
       }
-      <BudgetingBars budget={budget} goal={goal} deleteBudgeting={(budgetingId) => deleteBudgeting(budgetingId).then(refreshBudgetAndGoal)}/>
-    </>
+      {!showAddBudgetingForm && 
+        <BudgetingBars budget={budget} goal={goal} deleteBudgeting={(budgetingId) => deleteBudgeting(budgetingId).then(refreshBudgetAndGoal)}/>
+      }
+    </div>
   );
 };
 

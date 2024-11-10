@@ -48,5 +48,5 @@ export function updateBudgetings(changeAmount, relatedBookId, userId) {
 }
 
 export function deleteBudgeting(budgetingId, relatedBookId, userId) {
-	return send("DELETE", `/api/budgetings/${budgetingId}/`, {relatedBookId: relatedBookId, userId: userId});
+	return send("DELETE", `/api/budgetings/${budgetingId}`, {relatedBookId: relatedBookId, userId: userId});
 }

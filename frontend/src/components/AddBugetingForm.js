@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import styles from '../styles/Budgeting.module.css';
 
 export function AddBudgetingForm(props) {
   const { relatedBookId, userId, addBudgeting } = props;
