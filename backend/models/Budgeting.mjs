@@ -1,8 +1,8 @@
-import mongoose from 'mongoose';
+
+import mongoose from "../configs/db.mjs";
 
 const budgetingSchema = new mongoose.Schema({
-  budgetId: { type: String, unique: true, required: true },
-  budgetType: { type: String, required: true },
+  budgetingType: { type: String, enum: ['Budget', 'Goal'], required: true },
   savingGoal: { type: String },
   goalAmount: { type: Number },
   currentAmount: { type: Number, default: 0 },

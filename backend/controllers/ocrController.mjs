@@ -2,7 +2,7 @@ import Tesseract from 'tesseract.js';
 import fs from 'fs';
 import { formatExtractedData } from '../utils/ocrHelper.js';
 import processOcrDataWithGemini from '../utils/geminiHelper.js';
-import Transaction from '../models/Transaction.js';
+import Transaction from '../models/Transaction.mjs';
 
 export const uploadAndExtract = async (req, res) => {
   try {
@@ -35,7 +35,6 @@ export const uploadAndExtract = async (req, res) => {
     }
   }
 };
-
 
 export const saveTransactions = async (req, res) => {
   try {
