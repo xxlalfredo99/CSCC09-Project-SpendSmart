@@ -17,21 +17,22 @@ export function AddBudgetingForm(props) {
   };
 
   return (
-    <form className="AddBudgetingForm" onSubmit={handleSubmit}>
-      <div className="form-title">Add a budget/goal</div>
+    <form className={styles.rectangle37} onSubmit={handleSubmit}>
+      <div className={styles.type}>Type</div>
       <select
-        className="form-element"
+        className={styles.rectangle38}
         name="type"
         required
         onChange={(e) => setBudgetingType(e.target.value)}
       >
-        <option value="" disabled selected>Select budgeting type</option>
-        <option value="Goal">Goal</option>
-        <option value="Budget">Budget</option>
+        <option className={styles.never} value="" disabled selected>Select budgeting type</option>
+        <option className={styles.never} value="Goal">Goal</option>
+        <option className={styles.never} value="Budget">Budget</option>
       </select>
+      <div className={styles.amount}>Amount</div>
       <input
+        className={styles.rectangle40}
         type="number"
-        className="form-element"
         placeholder="Enter the amount"
         name="content"
         required
@@ -39,8 +40,9 @@ export function AddBudgetingForm(props) {
         step="0.01"
         onChange={(e) => setGoalAmount(e.target.value)}
       ></input>
+      <div className={styles.refreshtime}>Refresh Time</div>
       <select
-        className="form-element"
+        className={styles.rectangle43}
         name="refresh"
         required
         onChange={(e) => setRefreshTime(e.target.value)}
@@ -50,7 +52,7 @@ export function AddBudgetingForm(props) {
         <option value="Monthly">Monthly</option>
         <option value="Never">Never</option>
       </select>
-      <button type="submit" className="btn">Submit the budget/goal</button>
+      <button className={styles.rectangle39} type="submit">Submit the budget/goal</button>
     </form>
   );
 }
