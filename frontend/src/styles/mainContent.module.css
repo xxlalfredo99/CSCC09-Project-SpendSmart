@@ -1,0 +1,40 @@
+/* src/styles/mainContent.module.css */
+
+.mainContentContainer {
+    display: flex;
+    width: 100%;
+    height: 100vh; /* Full viewport height */
+    overflow: hidden; /* Prevents scrolling when sidebar and main content are side by side */
+  }
+  
+  .sidebar {
+    width: 20%; /* Sidebar occupies 20% of the width */
+    max-width: 250px; /* Maximum width for larger screens */
+    min-width: 200px; /* Minimum width for smaller screens */
+    background-color: #f8f9fa;
+    padding: 1rem;
+    box-sizing: border-box;
+  }
+  
+  .mainContent {
+    flex: 1; /* Takes up remaining space next to the sidebar */
+    padding: 2rem;
+    overflow-y: auto; /* Allows scrolling within the main content area */
+    background-color: #ffffff;
+    box-sizing: border-box;
+  }
+  
+  @media (max-width: 768px) {
+    .mainContentContainer {
+      flex-direction: column; /* Stack sidebar on top for small screens */
+    }
+  
+    .sidebar {
+      width: 100%; /* Full width for the sidebar in stacked view */
+      min-width: 100%;
+    }
+  
+    .mainContent {
+      width: 100%; /* Full width for main content in stacked view */
+    }
+  }

@@ -1,94 +1,86 @@
+import Book from '../models/Book.mjs'; 
+import mongoose from 'mongoose';
 
-import Book from '../models/Book.mjs';
+export const getBooks = async (req, res) => {
+  try {
+    const userId = req.user.id; 
+    const books = await Book.find({ user: userId });
+    res.status(200).json({ books });
+  } catch (error) {
+    console.error('Error fetching books:', error);
+    res.status(500).json({ message: 'Failed to fetch books.' });
+  }
+};
 
 export const createBook = async (req, res) => {
   try {
-    if (!("bookName" in req.body))
-      return res.status(402).end("book name is missing");
-
-    if (!("userId" in req.body))
-      return res.status(403).end("userId is missing");
-    const userId = req.body.userId;
-    const bookName = req.body.bookName;
-
-    const existingBook = await Book.findOne({ bookName: bookName, ownerId: userId });
-
-    if (existingBook) {
-      return res.status(401).json({ message: 'Book already exists.' });
+    const { bookName } = req.body;
+    if (!bookName) {
+      return res.status(400).json({ message: 'Book name is required.' });
     }
-    
+
+    const userId = req.user.id; 
+
     const newBook = new Book({
-      bookName: bookName,
-      ownerId: userId,
+      bookName,
+      user: userId,
     });
+
     await newBook.save();
-    res.status(201).json({ newBook });
+    res.status(201).json({ message: 'Book created successfully.', book: newBook });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error('Error creating book:', error);
+    res.status(500).json({ message: 'Failed to create book.' });
   }
 };
 
-export const getUserBooks = async (req, res) => {
+export const updateBook = async (req, res) => {
   try {
-    if (!("userId" in req.body)) {
-      return res.status(408).end("userId is missing");
-    }
-    const userId = req.body.userId;
+    const { id } = req.params;
+    const { bookName } = req.body;
 
-    // Find books for the user
-    let books = await Book.find({ ownerId: userId }).sort({ dateCreated: 1 });
-
-    // If no books are found, create a default book "Daily Expenses"
-    if (books.length === 0) {
-      const defaultBook = new Book({
-        bookName: "Daily Expenses",
-        ownerId: userId,
-      });
-      await defaultBook.save();
-
-      // Fetch the updated list with the new book
-      books = [defaultBook];
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ message: 'Invalid book ID.' });
     }
 
-    res.status(201).json({ books });
+    const userId = req.user.id; 
+
+    const book = await Book.findOneAndUpdate(
+      { _id: id, user: userId },
+      { bookName },
+      { new: true }
+    );
+
+    if (!book) {
+      return res.status(404).json({ message: 'Book not found.' });
+    }
+
+    res.status(200).json({ message: 'Book updated successfully.', book });
   } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-};
-
-export const chooseUserBook = async (req, res) => {
-  try {
-    const bookId = req.params.bookId;
-    const book = await Book.findOne({ _id: bookId });
-    if (!book){
-      return res.status(404).json({ message: 'Book not found' });
-    }
-    res.status(201).json({ book });
-  } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error('Error updating book:', error);
+    res.status(500).json({ message: 'Failed to update book.' });
   }
 };
 
 export const deleteBook = async (req, res) => {
   try {
-    if (!("userId" in req.body))
-      return res.status(400).end("userId is missing");
-    const userId = req.body.userId;
-    const bookId = req.params.bookId
-    const book = await Book.findById(bookId);
-    if (!book) {
-      return res.status(404).json({ message: 'Book not found' });
-    }
-    if (book.ownerId != userId){
-      return res.status(403).end("forbidden");
+    const { id } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ message: 'Invalid book ID.' });
     }
 
-    const deletedBook = await Book.findByIdAndDelete(bookId);
-    if (!deletedBook) {
-      return res.status(404).json({ message: 'Book not found' });
+    const userId = req.user.id; 
+
+    const book = await Book.findOneAndDelete({ _id: id, user: userId });
+
+    if (!book) {
+      return res.status(404).json({ message: 'Book not found.' });
     }
-    res.status(200).json({ message: 'Book deleted successfully' });
+
+    res.status(200).json({ message: 'Book deleted successfully.' });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error('Error deleting book:', error);
+    res.status(500).json({ message: 'Failed to delete book.' });
   }
 };

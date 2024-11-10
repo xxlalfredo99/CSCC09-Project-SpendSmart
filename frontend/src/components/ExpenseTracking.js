@@ -1,7 +1,5 @@
-// src/components/ExpenseTracking.js
-
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import axiosInstance from '../utils/axiosConfig'; 
 import styles from '../styles/expenseTracking.module.css';
 import PreviewModal from '../components/PreviewModal';
 import Sidebar from '../components/Sidebar';
@@ -11,43 +9,27 @@ const ExpenseTracking = () => {
   const [vendor, setVendor] = useState('');
   const [date, setDate] = useState('');
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [selectedBook, setSelectedBook] = useState(null); // Store the entire book object
   const [loading, setLoading] = useState(false);
   const [extractedData, setExtractedData] = useState(null);
   const [showPreview, setShowPreview] = useState(false);
   const [file, setFile] = useState(null);
   const [selectedTab, setSelectedTab] = useState('Expense'); 
+  const [selectedCategory, setSelectedCategory] = useState(null);
+
   const [books, setBooks] = useState([]);
-  const [selectedCategory, setSelectedCategory] = useState(null); // Ensure this is defined
+  const [selectedBook, setSelectedBook] = useState(null);
 
   useEffect(() => {
-    // Fetch books from backend when component mounts
     const fetchBooks = async () => {
       try {
-        const token = localStorage.getItem('token'); // Retrieve the token
-        if (!token) {
-          alert('Please log in to fetch books.');
-          return;
-        }
+        const response = await axiosInstance.get('/api/books');
 
-        const response = await axios.get('http://localhost:4000/api/transactions/books', {
-          headers: {
-            Authorization: `Bearer ${token}`, // Include the token in headers
-          },
-          withCredentials: false, // Set to true if using cookies
-        });
-
-        const fetchedBooks = response.data;
-
-        setBooks(fetchedBooks);
-
-        // Find "Daily Expenses" book if it exists
-        const dailyExpensesBook = fetchedBooks.find(book => book.name === 'Daily Expenses');
-
+        setBooks(response.data.books);
+        const dailyExpensesBook = response.data.books.find(book => book.bookName === 'Daily Expenses');
         if (dailyExpensesBook) {
           setSelectedBook(dailyExpensesBook);
-        } else if (fetchedBooks.length > 0) {
-          setSelectedBook(fetchedBooks[0]); // Default to first book if "Daily Expenses" doesn't exist
+        } else if (response.data.books.length > 0) {
+          setSelectedBook(response.data.books[0]); 
         }
       } catch (error) {
         console.error('Error fetching books:', error);
@@ -59,15 +41,12 @@ const ExpenseTracking = () => {
   }, []);
 
   const toggleDropdown = () => {
-    // Only allow dropdown to be toggled if there are multiple books
-    if (books.length > 1) {
-      setIsDropdownOpen(!isDropdownOpen);
-    }
+    setIsDropdownOpen((prev) => !prev);
   };
 
-  const selectOption = (book) => {
+  const handleSelectBook = (book) => {
     setSelectedBook(book);
-    setIsDropdownOpen(false);
+    setIsDropdownOpen(false); 
   };
 
   const handleNumberClick = (num) => {
@@ -92,7 +71,6 @@ const ExpenseTracking = () => {
       return;
     }
     alert('Submit Successfully');
-    // Implement submission logic here
   };
 
   const handleFileChange = (event) => {
@@ -118,18 +96,10 @@ const ExpenseTracking = () => {
     console.log("Modal and loading should now be visible.");
 
     try {
-      const token = localStorage.getItem('token'); // Retrieve the token
-      if (!token) {
-        alert('Please log in to upload files.');
-        return;
-      }
-
-      const response = await axios.post('http://localhost:4000/api/ocr/upload', formData, {
+      const response = await axios.post('/api/ocr/upload', formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
-          Authorization: `Bearer ${token}`, // Include token if required
         },
-        withCredentials: false, // Set to true if using cookies
       });
       
       console.log("File upload completed, setting extracted data.");
@@ -156,7 +126,7 @@ const ExpenseTracking = () => {
           onClick={toggleDropdown}
           disabled={books.length <= 1}
         >
-          {selectedBook ? selectedBook.name : 'Select Book'}
+          {selectedBook ? selectedBook.bookName : 'Select Book'}
           {books.length > 1 && (
             <img src="/images/down.png" alt="Dropdown Icon" className={styles.dropdownIcon} />
           )}
@@ -166,10 +136,10 @@ const ExpenseTracking = () => {
             {books.map((book) => (
               <p 
                 key={book._id} 
-                onClick={() => selectOption(book)}
+                onClick={() => handleSelectBook(book)}
                 className={styles.dropdownItem}
               >
-                {book.name}
+                {book.bookName}
               </p>
             ))}
           </div>
@@ -261,7 +231,7 @@ const ExpenseTracking = () => {
             extractedData={extractedData}
             loading={loading}
             setShowPreview={setShowPreview}
-            selectedBook={selectedBook} // Pass the selected book
+            selectedBook={selectedBook} 
           />
         )}
       </div>

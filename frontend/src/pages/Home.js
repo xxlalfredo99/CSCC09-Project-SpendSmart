@@ -1,10 +1,15 @@
+// src/pages/Home.js
 import React from 'react';
+import { usePage } from '../context/PageContext';
 
 const Home = () => {
+  const { setActivePage } = usePage();
+
   return (
-    <div className="home">
-        <h1>Welcome to SpendSmart</h1>
-        {/* Additional content and components can be added here */}
+    <div>
+      <h1>Welcome to SpendSmart</h1>
+      <button onClick={() => setActivePage('Signin')}>Sign In</button>
+      <button onClick={() => setActivePage('Signup')}>Sign Up</button>
     </div>
   );
 };

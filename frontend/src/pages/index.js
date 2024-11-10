@@ -1,3 +1,4 @@
+// index.js
 import React, { useState } from 'react';
 import Home from './Home';
 import Signup from './Signup';
@@ -8,6 +9,9 @@ import MyBooks from './MyBooks';
 import Reports from './Reports';
 import Budgeting from './Budgeting';
 import Sidebar from '../components/Sidebar';
+import styles from '../styles/App.module.css';
+import { PageProvider } from '../context/PageContext';
+import MainContent from '../MainContent';
 
 function App() {
   const [activePage, setActivePage] = useState('Home');
@@ -23,7 +27,7 @@ function App() {
       case 'Dashboard':
         return <Dashboard />;
       case 'ExpenseTracking':
-        return <ExpenseTrackingPage onNavigate={setActivePage} />;
+        return <ExpenseTrackingPage />;
       case 'MyBooks':
         return <MyBooks />;
       case 'Reports':
@@ -35,27 +39,21 @@ function App() {
     }
   };
 
-  return (
-    <div className="App">
-      {activePage === 'Home' && (
-        <header className="top-menu">
-          <img src="/images/logo.png" alt="SpendSmart Logo" className="logo" />
-          <nav>
-            <button onClick={() => setActivePage('Home')}>Home</button>
-            <button onClick={() => setActivePage('Signup')}>Signup</button>
-            <button onClick={() => setActivePage('Signin')}>Signin</button>
-            <button onClick={() => setActivePage('ExpenseTracking')} className="temp-button">
-              Go to Expense Tracking
-            </button>
-          </nav>
-        </header>
-      )}
+  const noSidebarPages = ['Home', 'Signin', 'Signup'];
 
-      <main>
-        {renderPage()}
-      </main>
-    </div>
+  const handleLogout = () => {
+    localStorage.removeItem('authToken');
+    setActivePage('Signin');
+  };
+
+  return (
+    <PageProvider>
+      <div className={styles.appContainer}>
+        <MainContent />
+      </div>
+    </PageProvider>
   );
+
 }
 
 export default App;

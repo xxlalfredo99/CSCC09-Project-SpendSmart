@@ -1,13 +1,13 @@
-
 import express from 'express';
-import { createBook, getUserBooks, chooseUserBook, deleteBook } from '../controllers/bookController.mjs';
-import isAuthenticated from '../middlewares/isAuthenticated.mjs';
+import { getBooks, createBook, updateBook, deleteBook } from '../controllers/bookController.mjs';
+import isAuthenticated from '../middlewares/isAuthenticated.mjs'; 
 
 const router = express.Router();
 
-router.post('/', isAuthenticated, createBook);
-router.get('/', isAuthenticated, getUserBooks);
-router.get('/:bookId', isAuthenticated, chooseUserBook);
-router.delete('/:bookId', isAuthenticated, deleteBook);
+router.use(isAuthenticated);
+router.get('/', getBooks);
+router.post('/', createBook);
+router.put('/:id', updateBook);
+router.delete('/:id', deleteBook);
 
 export default router;

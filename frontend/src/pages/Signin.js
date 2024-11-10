@@ -1,11 +1,17 @@
+// src/pages/signin.js
 import React from 'react';
+import Signin from '../components/Signin';
+import { usePage } from '../context/PageContext';
 
-const Signin = () => {
+const SigninPage = () => {
+  const { setActivePage } = usePage();
+
   return (
-    <div className="signin">
-      {/* Additional content and components can be added here */}
+    <div>
+      <h1>Welcome to SpendSmart</h1>
+      <Signin setActivePage={setActivePage} />
     </div>
   );
 };
 
-export default Signin;
+export default SigninPage;
