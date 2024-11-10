@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import mongoose from "../configs/db.mjs";
 
 const userSchema = new mongoose.Schema({
   email: { type: String, unique: true, required: true },

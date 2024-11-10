@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import mongoose from "../configs/db.mjs";
 
 const transactionSchema = new mongoose.Schema({
   transactionId: { type: String, unique: true, required: true },
