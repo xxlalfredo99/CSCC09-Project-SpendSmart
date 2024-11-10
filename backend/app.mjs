@@ -31,8 +31,8 @@ app.use(passportConfig.session());
 
 app.use("/auth", authRoutes);
 app.use("/api/transactions", transactionRoutes);
-// app.use('/api/books', bookRoutes);
-// app.use('/api/budgets', budgetRoutes);
+app.use('/api/books', bookRoutes);
+app.use('/api/budgetings', budgetRoutes);
 
 const PORT = process.env.PORT || 5000;
 

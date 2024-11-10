@@ -1,7 +1,7 @@
-import passport from "passport";
-import { Strategy as LocalStrategy } from "passport-local";
-import { compare } from "bcrypt";
-import User from "../models/User.mjs";
+import passport from 'passport';
+import { Strategy as LocalStrategy } from 'passport-local';
+import { compare } from 'bcrypt';
+import User from '../models/User.mjs';
 
 // Configure Passport Local Strategy
 passport.use(
@@ -9,16 +9,16 @@ passport.use(
     const user = User.findOne({ email });
 
     if (!user) {
-      return res.status(404).json({ message: "User not found." });
+      return res.status(404).json({ message: 'User not found.' });
     }
 
     const isMatch = compare(password, user.password);
 
     if (!isMatch) {
-      return res.status(400).json({ message: "Invalid credentials." });
+      return res.status(400).json({ message: 'Invalid credentials.' });
     }
     return done(null, user);
-  }),
+  })
 );
 
 // Serialize and deserialize user
