@@ -42,9 +42,7 @@ export const createBudgeting = async (req, res) => {
 
 export const getBudgets = async (req, res) => {
   try {
-    if (!("relatedBookId" in req.body))
-      return res.status(400).end("relatedBookId is missing");
-    const relatedBookId = req.body.relatedBookId;
+    const relatedBookId = req.params.relatedBookId;
     const book = await Book.findById(relatedBookId);
     if (!book) {
       return res.status(404).json({ message: 'Book not found' });
@@ -59,9 +57,7 @@ export const getBudgets = async (req, res) => {
 
 export const getBudget = async (req, res) => {
   try {
-    if (!("relatedBookId" in req.body))
-      return res.status(400).end("relatedBookId is missing");
-    const relatedBookId = req.body.relatedBookId;
+    const relatedBookId = req.params.relatedBookId;
     const book = await Book.findById(relatedBookId);
     if (!book) {
       return res.status(201).status(404).json({ message: 'Book not found' });
@@ -76,9 +72,7 @@ export const getBudget = async (req, res) => {
 
 export const getGoals = async (req, res) => {
   try {
-    if (!("relatedBookId" in req.body))
-      return res.status(400).end("relatedBookId is missing");
-    const relatedBookId = req.body.relatedBookId;
+    const relatedBookId = req.params.relatedBookId;
     const book = await Book.findById(relatedBookId);
     if (!book) {
       return res.status(404).json({ message: 'Book not found' });
@@ -93,9 +87,7 @@ export const getGoals = async (req, res) => {
 
 export const getGoal = async (req, res) => {
   try {
-    if (!("relatedBookId" in req.body))
-      return res.status(400).end("relatedBookId is missing");
-    const relatedBookId = req.body.relatedBookId;
+    const relatedBookId = req.params.relatedBookId;
     const book = await Book.findById(relatedBookId);
     if (!book) {
       return res.status(404).json({ message: 'Book not found' });

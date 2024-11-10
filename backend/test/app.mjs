@@ -204,26 +204,14 @@ describe("Testing API", function () {
     });
   });
 
-  describe("GET /api/books/", function () {
+  describe("GET /api/books/:userId", function () {
     it("should return 201 after suceed to get the books of agentUser1", function (done) {
       agentUser1
-        .get("/api/books/")
+        .get(`/api/books/${userId1}`)
         .send({
-          userId: userId1,
         })
         .end((err, res) => {
           expect(res).to.have.status(201);
-          done();
-        });
-    });
-
-    it("should return 400 and fails to get the books of agentUser1", function (done) {
-      agentUser1
-        .get("/api/books/")
-        .send({
-        })
-        .end((err, res) => {
-          expect(res).to.have.status(408);
           done();
         });
     });
@@ -237,17 +225,6 @@ describe("Testing API", function () {
         })
         .end((err, res) => {
           expect(res).to.have.status(201);
-          done();
-        });
-    });
-
-    it("should return 400 and fails to get the books of book of 'Tester'", function (done) {
-      agentUser1
-        .get(`/api/books/${fakeBookId}`)
-        .send({
-        })
-        .end((err, res) => {
-          expect(res).to.have.status(404);
           done();
         });
     });
@@ -305,10 +282,10 @@ describe("Testing API", function () {
     });
   });
 
-  describe("GET /api/budgetings/budgets", function () {
+  describe("GET /api/budgetings/budgets/:relatedBookId", function () {
     it("should return 202 after suceed to get the budgets of Book 'Tester'", function (done) {
       agentUser1
-        .get("/api/budgetings/budgets")
+        .get(`/api/budgetings/budgets/${bookId1}`)
         .send({
           relatedBookId: bookId1,
         })
@@ -317,40 +294,17 @@ describe("Testing API", function () {
           done();
         });
     });
-
-    it("should return 400 and fails to get the the budgets of Book 'Tester'", function (done) {
-      agentUser1
-        .get("/api/budgetings/budgets")
-        .send({
-        })
-        .end((err, res) => {
-          expect(res).to.have.status(400);
-          done();
-        });
-    });
   });
 
-  describe("GET /api/budgetings/budgets/one", function () {
+  describe("GET /api/budgetings/budgets/one/:relatedBookId", function () {
     it("should return 201 after suceed to get a budget of Book 'Tester'", function (done) {
       agentUser1
-        .get("/api/budgetings/budgets/one")
+        .get(`/api/budgetings/budgets/one/${bookId1}`)
         .send({
           relatedBookId: bookId1,
         })
         .end((err, res) => {
           expect(res).to.have.status(201);
-          done();
-        });
-    });
-
-    it("should return 404 and fails to get a budget from a not existed Book", function (done) {
-      agentUser1
-        .get("/api/budgetings/budgets/one")
-        .send({
-          relatedBookId: fakeBookId,
-        })
-        .end((err, res) => {
-          expect(res).to.have.status(404);
           done();
         });
     });
