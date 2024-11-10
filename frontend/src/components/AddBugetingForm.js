@@ -23,11 +23,12 @@ export function AddBudgetingForm(props) {
         className={styles.rectangle38}
         name="type"
         required
+        defaultValue=''
         onChange={(e) => setBudgetingType(e.target.value)}
       >
-        <option className={styles.never} value="" disabled selected>Select budgeting type</option>
-        <option className={styles.never} value="Goal">Goal</option>
-        <option className={styles.never} value="Budget">Budget</option>
+        <option value="" disabled>Select budgeting type</option>
+        <option value="Goal">Goal</option>
+        <option value="Budget">Budget</option>
       </select>
       <div className={styles.amount}>Amount</div>
       <input
@@ -45,9 +46,10 @@ export function AddBudgetingForm(props) {
         className={styles.rectangle43}
         name="refresh"
         required
+        defaultValue=''
         onChange={(e) => setRefreshTime(e.target.value)}
       >
-        <option value="" disabled selected>Select refreshment time</option>
+        <option value="" disabled>Select refreshment time</option>
         <option value="Yearly">Yearly</option>
         <option value="Monthly">Monthly</option>
         <option value="Never">Never</option>

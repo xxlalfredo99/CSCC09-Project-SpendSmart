@@ -171,3 +171,24 @@ export const deleteBudgeting = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+
+export const refreshBudgetingsAmount = async () => {
+  try {
+    let counterRefresh = 0;
+    const date = Date();
+    const month = date.getMonth();
+    const day = date.getDate();
+
+    const budgetings = await Budgeting.find({});
+    budgetings.forEach(async function (budgeting){
+      if ((budgeting.refreshTime == "Monthly" && day == 1) || (budgeting.refreshTime == "Yearly" && month == 0 && day == 1)){
+        budgeting.currentAmount = 0;
+        await budgeting.save();
+        counterRefresh++;
+      }
+    });
+    return { message: "Budgetings have been Refreshed", counterRefresh };
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
