@@ -1,4 +1,4 @@
-import mongoose from 'mongoose';
+import mongoose from "../configs/db.mjs";
 
 const transactionSchema = new mongoose.Schema({
   relatedBookId: { type: mongoose.Schema.Types.ObjectId, ref: 'Book', required: true },

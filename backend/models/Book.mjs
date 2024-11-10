@@ -1,4 +1,4 @@
-import mongoose from 'mongoose';
+import mongoose from "../configs/db.mjs";
 
 const bookSchema = new mongoose.Schema({
   bookName: { type: String },
