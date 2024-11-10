@@ -37,10 +37,6 @@ function App() {
 
   return (
     <div className="App">
-      {activePage !== 'Home' && activePage !== 'Signin' && activePage !== 'Signup' && (
-        <Sidebar onNavigate={setActivePage} />
-      )}
-
       {activePage === 'Home' && (
         <header className="top-menu">
           <img src="/images/logo.png" alt="SpendSmart Logo" className="logo" />
