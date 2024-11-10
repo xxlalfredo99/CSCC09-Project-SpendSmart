@@ -18,6 +18,9 @@ describe("Testing API", function () {
   let fakeUserId = '672fef1ddb14be79b812e562'
   let bookId1;
   let fakeBookId = '672feec21184d7c56202adeb';
+  let changeAmount = 200;
+  let budgetingId1;
+  let fakeBudgetingId = '672ffac2b309fe92108249d0';
 
   const testUsers = [
     { name: "testuser1", email: "1@gmail.com", password: "testpassword1" },
@@ -43,6 +46,7 @@ describe("Testing API", function () {
 
     console.log(userId1);
     console.log(bookId1);
+    console.log(budgetingId1);
 
     // Flush the databases
     await User.deleteMany({});
@@ -225,7 +229,7 @@ describe("Testing API", function () {
     });
   });
 
-  describe("GET /api/books/:id", function () {
+  describe("GET /api/books/:bookId", function () {
     it("should return 201 after suceed to get the book of 'Tester'", function (done) {
       agentUser1
         .get(`/api/books/${bookId1}`)
@@ -249,8 +253,185 @@ describe("Testing API", function () {
     });
   });
 
-  describe("DELETE /api/books/:id", function () {
-    it("should return 403 after forbiddened to delete the book of 'Tester'", function (done) {
+  describe("POST /api/budgetings/", function () {
+    it("should return 201 after creating a Budgeting related to Book 'Tester'", function (done) {
+      agentUser1
+        .post("/api/budgetings/")
+        .send({
+          budgetingType: 'Budget',
+          goalAmount: 3000,
+          refreshTime: 'Monthly',
+          relatedBookId: bookId1,
+          userId: userId1,
+        })
+        .end((err, res) => {
+          expect(res).to.have.status(201);
+          budgetingId1 = res.body.newBudgeting._id;
+          done();
+        });
+    });
+
+    it("should return 400 when missing budgetType to create the Budgeting", (done) => {
+      agentUser1
+        .post("/api/budgetings/")
+        .send({
+          goalAmount: 3000,
+          refreshTime: "Monthly",
+          relatedBookId: bookId1,
+          userId: userId1,
+        })
+        .end((err, res) => {
+          if (err) console.error(err);
+          expect(res).to.have.status(400);
+          done();
+        });
+    });
+    
+    it("should return 403 after forbiddened to add the Budgeting", (done) => {
+      agentUser1
+        .post("/api/budgetings/")
+        .send({
+          budgetingType: "Budget",
+          goalAmount: 3000,
+          refreshTime: "Monthly",
+          relatedBookId: bookId1,
+          userId: userId2,
+        })
+        .end((err, res) => {
+          if (err) console.error(err);
+          expect(res).to.have.status(403);
+          done();
+        });
+    });
+  });
+
+  describe("GET /api/budgetings/budgets", function () {
+    it("should return 202 after suceed to get the budgets of Book 'Tester'", function (done) {
+      agentUser1
+        .get("/api/budgetings/budgets")
+        .send({
+          relatedBookId: bookId1,
+        })
+        .end((err, res) => {
+          expect(res).to.have.status(202);
+          done();
+        });
+    });
+
+    it("should return 400 and fails to get the the budgets of Book 'Tester'", function (done) {
+      agentUser1
+        .get("/api/budgetings/budgets")
+        .send({
+        })
+        .end((err, res) => {
+          expect(res).to.have.status(400);
+          done();
+        });
+    });
+  });
+
+  describe("GET /api/budgetings/budgets/one", function () {
+    it("should return 201 after suceed to get a budget of Book 'Tester'", function (done) {
+      agentUser1
+        .get("/api/budgetings/budgets/one")
+        .send({
+          relatedBookId: bookId1,
+        })
+        .end((err, res) => {
+          expect(res).to.have.status(201);
+          done();
+        });
+    });
+
+    it("should return 404 and fails to get a budget from a not existed Book", function (done) {
+      agentUser1
+        .get("/api/budgetings/budgets/one")
+        .send({
+          relatedBookId: fakeBookId,
+        })
+        .end((err, res) => {
+          expect(res).to.have.status(404);
+          done();
+        });
+    });
+  });
+
+  describe("PATCH /api/budgetings/", function () {
+    it("should return 203 after updated all Budgetings related to Book 'Tester'", function (done) {
+      agentUser1
+        .patch("/api/budgetings/")
+        .send({
+          changeAmount: changeAmount,
+          relatedBookId: bookId1,
+          userId: userId1,
+        })
+        .end((err, res) => {
+          if (err) console.error(err);
+          expect(res).to.have.status(203);
+          done();
+        });
+    });
+
+    it("should return 401 when missing budgetType to create the Budgeting", (done) => {
+      agentUser1
+        .patch("/api/budgetings/")
+        .send({
+          relatedBookId: bookId1,
+          userId: userId1,
+        })
+        .end((err, res) => {
+          if (err) console.error(err);
+          expect(res).to.have.status(401);
+          done();
+        });
+    });
+    
+    it("should return 403 after forbiddened to add the Budgeting", (done) => {
+      agentUser1
+        .patch("/api/budgetings/")
+        .send({
+          changeAmount: changeAmount,
+          relatedBookId: bookId1,
+          userId: userId2,
+        })
+        .end((err, res) => {
+          if (err) console.error(err);
+          expect(res).to.have.status(403);
+          done();
+        });
+    });
+  });
+
+  describe("DELETE /api/budgetings/:budgetingId", function () {
+    it("should return 405 after failed to delete from a not existed Budgeting", function (done) {
+      agentUser1
+        .delete(`/api/budgetings/${fakeBudgetingId}`)
+        .send({
+          relatedBookId: bookId1,
+          userId: userId1,
+        })
+        .end((err, res) => {
+          expect(res).to.have.status(405);
+          done();
+        });
+    });
+
+    it("should return 200 after suceed to delete the book of 'Tester'", function (done) {
+      agentUser2
+        .delete(`/api/budgetings/${budgetingId1}`)
+        .send({
+          relatedBookId: bookId1,
+          userId: userId1,
+        })
+        .end((err, res) => {
+          expect(res).to.have.status(200);
+          done();
+        });
+    });
+  });
+
+  describe("DELETE /api/books/:bookId", function () {
+    it("should return 405 after forbiddened to delete the book of 'Tester'", function (done) {
       agentUser1
         .delete(`/api/books/${bookId1}`)
         .send({
