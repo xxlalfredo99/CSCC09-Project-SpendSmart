@@ -1,5 +1,5 @@
 function send(method, url, data){
-    return fetch(`${process.env.NEXT_PUBLIC_BACKEND}${url}`, {
+    return fetch(`${process.env.BACKEND}${url}`, {
         method: method,
         headers: {"Content-Type": "application/json"},
         body: (data)? JSON.stringify(data): null,
@@ -7,34 +7,46 @@ function send(method, url, data){
     .then(x => x.json())
 }
 
-export function getBudget() {
-	return send("GET", "/api/budgetings/budget/", null);
-  }
+export function addBook(bookName, userId) {
+  return send("POST", "/api/books/", {bookName: bookName, userId: userId});
+}
+
+export function getUserBooks() {
+  return send("GET", "/api/books/", null);
+}
+
+export function chooseUserBook(bookId) {
+  return send("GET", `/api/books/${bookId}`, null);
+}
+
+export function deleteBook(bookId, userId) {
+  return send("DELETE", `/api/books/${bookId}`, {userId: userId});
+}
+
+export function addBudgeting(budgetingType, goalAmount, refreshTime, relatedBookId, userId) {
+  return send("POST", "/api/budgetings/", {budgetingType: budgetingType, goalAmount: goalAmount, refreshTime: refreshTime, relatedBookId: relatedBookId, userId: userId});
+}
 
 export function getBudgets() {
-	return send("GET", "/api/budgetings/all/budget/", null);
-  }
+	return send("GET", "/api/budgetings/budgets", null);
+}
 
-export function getGoal() {
-	return send("GET", "/api/budgetings/goal/", null);
-  }
+export function getBudget() {
+	return send("GET", "/api/budgetings/budgets/one", null);
+}
 
 export function getGoals() {
-	return send("GET", "/api/budgetings/all/goal/", null);
-  }
-
-export function addBudgeting(type, limit, reset) {
-    return send("POST", "/api/budgetings/", {type: type, limit: limit, reset: reset});
+	return send("GET", "/api/budgetings/goals", null);
 }
 
-export function deleteBudgeting(budgettingId) {
-	return send("DELETE", `/api/budgets/${budgettingId}/`, null);
+export function getGoal() {
+	return send("GET", "/api/budgetings/goals/one", null);
 }
 
-export function updateBudgetings(changeAmount) {
-    return send("PATCH", "/api/budgetings/", {changeAmount: changeAmount});
+export function updateBudgetings(changeAmount, relatedBookId, userId) {
+  return send("PATCH", "/api/budgetings/", {changeAmount: changeAmount, relatedBookId: relatedBookId, userId: userId});
 }
 
-export function getUpdate(callback){
-  send("GET", "/api/update/", null, callback);
-};
+export function deleteBudgeting(budgetingId, relatedBookId, userId) {
+	return send("DELETE", `/api/budgetings/${budgetingId}/`, {relatedBookId: relatedBookId, userId: userId});
+}

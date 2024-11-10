@@ -1,20 +1,21 @@
-'use client'
-
 import  React, { useState, useEffect } from 'react';
 
-import { AddBudgetingForm } from "../components/AddBudgetingForm"
-import { Budgeting } from "../components/Budgeting.js"
+import { AddBudgetingForm } from '../components/AddBugetingForm.js';
+import { BudgetingBars } from "../components/Budgeting.js"
 
-import { getBudget, getGoal, addBudgeting, deleteBudgeting } from "../api/api.mjs";
+import { getBudget, getGoal, addBudgeting, deleteBudgeting, getUserBooks } from "../api/api.mjs";
 
 const Budgeting = () => {
 
-  const [budget, setBudget] = useState([]);
-  const [goal, setGoal] = useState([]);
+  const [budget, setBudget] = useState(null);
+  const [goal, setGoal] = useState(null);
+  const [books, setBooks] = useState([]);
+  const [showAddBudgetingForm, setAddBudgetingForm] = useState(false);
 
   useEffect(() => {
     getBudget().then(setBudget);
     getGoal().then(setGoal);
+    getUserBooks().then(setBooks);
   }, [])
 
   const refreshBudgetAndGoal = () => {
@@ -22,10 +23,19 @@ const Budgeting = () => {
     getGoal().then(setGoal);
   }
 
+  const handleAddButtonClick = () => {
+    setAddBudgetingForm(!showAddBudgetingForm);
+  }
+
   return (
     <>
-      <AddBudgetingForm addBudgeting ={(type, limit, reset)=>addBudgeting(type, limit, reset).then(refreshBudgetAndGoal)}/>
-      <Budgeting budget={budget} goal={goal} deleteBudgeting={(budgettingId) => deleteBudgeting(budgettingId).then(refreshBudgetAndGoal)}/>
+      <button onClick={handleAddButtonClick}>
+        {showAddBudgetingForm ? "Back": "Add a budget/goal"}
+      </button>
+      {showAddBudgetingForm && 
+        <AddBudgetingForm addBudgeting ={(budgetingType, goalAmount, refreshTime, relatedBookId, userId)=>addBudgeting(budgetingType, goalAmount, refreshTime, relatedBookId, userId).then(refreshBudgetAndGoal)}/>
+      }
+      <BudgetingBars budget={budget} goal={goal} deleteBudgeting={(budgetingId) => deleteBudgeting(budgetingId).then(refreshBudgetAndGoal)}/>
     </>
   );
 };
