@@ -51,6 +51,7 @@ function App() {
             <button onClick={() => setActivePage('ExpenseTracking')} className="temp-button">
               Go to Expense Tracking
             </button>
+            <button onClick={() => setActivePage('Budgeting')}>Budgeting</button>
           </nav>
         </header>
       )}

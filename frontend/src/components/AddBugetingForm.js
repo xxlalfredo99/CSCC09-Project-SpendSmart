@@ -1,21 +1,18 @@
-import { useRef } from "react";
-import "./AddMessageForm.css";
+import React, { useState } from 'react';
+import styles from '../styles/Budgeting.module.css';
 
 export function AddBudgetingForm(props) {
-    const { addBudgeting } = props;
+  const { relatedBookId, userId, addBudgeting } = props;
 
-  const budgetTypeRef = useRef(null);
-  const budgetAmountRef = useRef(null);
-  const budgetRefreshRef = useRef(null);
+  const [budgetingType, setBudgetingType] = useState(null);
+  const [goalAmount, setGoalAmount] = useState(null);
+  const [refreshTime, setRefreshTime] = useState('Never');
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const type = budgetTypeRef.current.value;
-    const amount = budgetAmountRef.current.value;
-    const refresh = budgetRefreshRef.current.value;
-    addBudgeting(type, amount, refresh).then(function(){
-         e.target.reset();
+    addBudgeting(budgetingType, goalAmount, refreshTime, relatedBookId, userId).then(function(){
+      e.target.reset();
     });
   };
 
@@ -26,11 +23,11 @@ export function AddBudgetingForm(props) {
         className="form-element"
         name="type"
         required
-        ref={budgetTypeRef}
+        onChange={(e) => setBudgetingType(e.target.value)}
       >
         <option value="" disabled selected>Select budgeting type</option>
-        <option value="goal">Goal</option>
-        <option value="budget">Budget</option>
+        <option value="Goal">Goal</option>
+        <option value="Budget">Budget</option>
       </select>
       <input
         type="number"
@@ -38,22 +35,24 @@ export function AddBudgetingForm(props) {
         placeholder="Enter the amount"
         name="content"
         required
-        ref={budgetAmountRef}
         min="0"
         step="0.01"
+        onChange={(e) => setGoalAmount(e.target.value)}
       ></input>
       <select
         className="form-element"
         name="refresh"
         required
-        ref={budgetRefreshRef}
+        onChange={(e) => setRefreshTime(e.target.value)}
       >
         <option value="" disabled selected>Select refreshment time</option>
-        <option value="yearly">Yearly</option>
-        <option value="monthly">Monthly</option>
-        <option value="never">Never</option>
+        <option value="Yearly">Yearly</option>
+        <option value="Monthly">Monthly</option>
+        <option value="Never">Never</option>
       </select>
       <button type="submit" className="btn">Submit the budget/goal</button>
     </form>
   );
 }
+
+export default AddBudgetingForm;
