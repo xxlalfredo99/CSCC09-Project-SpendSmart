@@ -2,6 +2,7 @@ import express from 'express';
 import { createTransaction, getTransactions, deleteTransaction } from '../controllers/transactionController.js';
 import isAuthenticated from '../middlewares/isAuthenticated.js';
 
+
 const router = express.Router();
 
 router.post('/', isAuthenticated, createTransaction);

@@ -1,13 +1,21 @@
+// ExpenseTracking.js
 import React, { useState } from 'react';
+import axios from 'axios';
 import styles from '../styles/expenseTracking.module.css';
+import PreviewModal from './PreviewModal';
 
 const ExpenseTracking = () => {
   const [amount, setAmount] = useState('0.00');
   const [vendor, setVendor] = useState('');
   const [date, setDate] = useState('');
-
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState('Daily Expenses');
+  const [selectedCategory, setSelectedCategory] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [extractedData, setExtractedData] = useState(null);
+  const [showPreview, setShowPreview] = useState(false);
+  const [file, setFile] = useState(null);
+  const [selectedTab, setSelectedTab] = useState('Expense'); 
 
   const toggleDropdown = () => {
     setIsDropdownOpen(!isDropdownOpen);
@@ -26,63 +34,166 @@ const ExpenseTracking = () => {
     setAmount('0.00');
   };
 
+  const handleCategoryClick = (category) => {
+    setSelectedCategory(prevCategory => (prevCategory === category ? null : category));
+  };
+
   const handleSubmit = () => {
+    if (!selectedCategory) {
+      alert('Please select a category before submitting.');
+      return;
+    }
+    if (!date) {
+      alert('Please enter a date before submitting.');
+      return;
+    }
     alert('Submit Successfully');
+  };
+
+  const handleFileChange = (event) => {
+    const selectedFile = event.target.files[0];
+    if (selectedFile) {
+      setFile(selectedFile);
+      console.log("File selected:", selectedFile);
+      handleUpload(selectedFile);
+    }
+  };
+
+  const handleUpload = async (selectedFile) => {
+    if (!selectedFile) {
+      alert('Please select a file to upload.');
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('document', selectedFile);
+
+    setLoading(true);
+    setShowPreview(true);
+    console.log("Modal and loading should now be visible.");
+
+    try {
+      const response = await axios.post('http://localhost:4000/api/ocr/upload', formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+        withCredentials: true, 
+      });
+      
+      console.log("File upload completed, setting extracted data.");
+      setExtractedData(response.data.finalData); 
+    } catch (error) {
+      console.error('Error uploading file:', error);
+      alert('Failed to upload and extract data. Please try again.');
+    } finally {
+      setLoading(false); 
+      console.log("Loading set to false.");
+    }
   };
 
   return (
     <div className={styles.expenseTracking}>
-      <div className={styles.dropdown}>
-        <button className={styles.dropdownButton} onClick={toggleDropdown}>
-          {selectedOption}
-          <img src="/images/down.png" alt="Dropdown Icon" className={styles.dropdownIcon} />
-        </button>
-        {isDropdownOpen && (
-          <div className={styles.dropdownContent}>
-            <p onClick={() => selectOption('Daily Expenses')}>Daily Expenses</p>
-            <p onClick={() => selectOption('New York Travel Expense')}>New York Travel Expense</p>
-            <p onClick={() => selectOption('Korea Travel Expense')}>Korea Travel Expense</p>
+      <div className={styles.titles}>
+        <h2
+          className={
+            selectedTab === 'Expense' ? `${styles.title} ${styles.activeTitle}` : styles.title
+          }
+          onClick={() => setSelectedTab('Expense')}
+        >
+          Expense
+        </h2>
+        <h2
+          className={
+            selectedTab === 'Income' ? `${styles.title} ${styles.activeTitle}` : styles.title
+          }
+          onClick={() => setSelectedTab('Income')}
+        >
+          Income
+        </h2>
+      </div>
+
+      <div className={styles.mainContent}>
+        <div className={styles.calculatorContainer}>
+          <div className={styles.dropdown}>
+            <button className={styles.dropdownButton} onClick={toggleDropdown}>
+              {selectedOption}
+              <img src="/images/down.png" alt="Dropdown Icon" className={styles.dropdownIcon} />
+            </button>
+            {isDropdownOpen && (
+              <div className={styles.dropdownContent}>
+                <p onClick={() => selectOption('Daily Expenses')}>Daily Expenses</p>
+                <p onClick={() => selectOption('New York Travel Expense')}>New York Travel Expense</p>
+                <p onClick={() => selectOption('Korea Travel Expense')}>Korea Travel Expense</p>
+              </div>
+            )}
           </div>
-        )}
+          
+          <div className={styles.categoryButtons}>
+            {['Dining', 'Shopping', 'Daily Necessities', 'Transportation', 'Entertainment', 'Housing', 'Travel', 'Other'].map((category) => (
+              <button
+                key={category}
+                className={
+                  selectedCategory === category
+                    ? `${styles.categoryButton} ${styles.selectedCategory}`
+                    : styles.categoryButton
+                }
+                onClick={() => handleCategoryClick(category)}
+                title={category} 
+              >
+                {category.length > 8 ? category.slice(0, 7) + '...' : category} 
+              </button>
+            ))}
+          </div>
+
+          <div className={styles.expenseInputSection}>
+            <input
+              type="text"
+              placeholder="Enter the transaction vendor name"
+              value={vendor}
+              onChange={(e) => setVendor(e.target.value)}
+              className={styles.input}
+            />
+            <div className={styles.amountDisplay}>${amount}</div>
+            <label className={styles.receiptButton}>
+              <input
+                type="file"
+                onChange={handleFileChange}
+                accept="image/*,application/pdf"
+                style={{ display: 'none' }}
+              />
+              <img src="/images/camera.svg" alt="Camera Icon" className={styles.icon} />
+            </label>
+          </div>
+          
+          <div className={styles.keypad}>
+            {[7, 8, 9, 4, 5, 6, 1, 2, 3, '.', 0].map((num) => (
+              <button key={num} onClick={() => handleNumberClick(num)} className={styles.keypadButton}>{num}</button>
+            ))}
+            <button onClick={handleClear} className={styles.backspaceButton}>
+              <img src="/images/backspace.svg" alt="Backspace Icon" className={styles.icon} />
+            </button>
+          </div>
+        </div>
+
+        <div className={styles.submitDateContainer}>
+          <input
+            type="date"
+            placeholder="dd/mm/yy"
+            value={date}
+            onChange={(e) => setDate(e.target.value)}
+            className={styles.dateInput}
+          />
+          <button className={styles.submitButton} onClick={handleSubmit}>Submit</button>
+        </div>
       </div>
       
-      <div className={styles.categoryButtons}>
-        {['Dining', 'Shopping', 'Daily Necessities', 'Transportation', 'Entertainment', 'Housing', 'Travel', 'Other'].map((category) => (
-          <button key={category} className={styles.categoryButton}>{category}</button>
-        ))}
-      </div>
-      
-      <div className={styles.expenseInputSection}>
-        <input
-          type="text"
-          placeholder="Enter the transaction vendor name"
-          value={vendor}
-          onChange={(e) => setVendor(e.target.value)}
-          className={styles.input}
+      {showPreview && (
+        <PreviewModal
+          extractedData={extractedData}
+          loading={loading}
+          setShowPreview={setShowPreview}
         />
-        <div className={styles.amountDisplay}>${amount}</div>
-        <button className={styles.receiptButton}>
-          <img src="/images/camera.svg" alt="Camera Icon" className={styles.icon} />
-        </button>
-      </div>
-      
-      <div className={styles.keypad}>
-        {[7, 8, 9, 4, 5, 6, 1, 2, 3, '.', 0].map((num) => (
-          <button key={num} onClick={() => handleNumberClick(num)} className={styles.keypadButton}>{num}</button>
-        ))}
-        <button onClick={handleClear} className={styles.backspaceButton}>
-          <img src="/images/backspace.svg" alt="Backspace Icon" className={styles.icon} />
-        </button>
-      </div>
-      
-      <input
-        type="text"
-        placeholder="dd/mm/yy"
-        value={date}
-        onChange={(e) => setDate(e.target.value)}
-        className={styles.dateInput}
-      />
-      <button className={styles.submitButton} onClick={handleSubmit}>Submit</button>
+      )}
     </div>
   );
 };
