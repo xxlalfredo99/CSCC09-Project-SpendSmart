@@ -4,19 +4,24 @@ import styles from '../styles/Budgeting.module.css';
 import { AddBudgetingForm } from '../components/AddBugetingForm.js';
 import { BudgetingBars } from "../components/Budgeting.js"
 
-import { getBudget, getGoal, addBudgeting, deleteBudgeting, getUserId, getBookId } from "../api/api.mjs";
+import { getBudget, getGoal, addBudgeting, deleteBudgeting, getUser } from "../api/api.mjs";
+
+function getBookId() {
+  return Promise.resolve('673150e364310410e18f5ad2');
+}
 
 const Budgeting = () => {
 
   const [budget, setBudget] = useState(null);
   const [goal, setGoal] = useState(null);
-  const [relatedBookId, setRelatedBookId] = useState(null);
-  const [userId, setUserId] = useState(null);
+  const bookId = '673150e364310410e18f5ad2';
+  const [relatedBookId, setRelatedBookId] = useState(bookId);
+  const uId = getUser();
+  const [userId, setUser] = useState(uId);
   const [showAddBudgetingForm, setAddBudgetingForm] = useState(false);
 
   useEffect(() => {
-    getBookId().then(setRelatedBookId);
-    getUserId().then(setUserId);
+    getUser().then(setUser);
   }, [])
 
   useEffect(() => {
@@ -24,7 +29,7 @@ const Budgeting = () => {
       getBudget(relatedBookId).then(setBudget);
       getGoal(relatedBookId).then(setGoal);
     }
-  }, [])
+  }, [relatedBookId])
 
   const refreshBudgetAndGoal = () => {
     if(relatedBookId){
