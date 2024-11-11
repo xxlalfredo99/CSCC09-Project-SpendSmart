@@ -2,12 +2,10 @@ import styles from '../styles/Budgeting.module.css';
 
 export function GoalTrackingBar(props) {
     const { goal, deleteBudgeting } = props;
-    // let percent = ((goal.currentAmount / goal.goalAmount) * 100).toFixed(2);\
-    let percent = 26;
+    let percent = ((goal.currentAmount / goal.goalAmount) * 100).toFixed(2);
     if (percent < 0)
       percent = 0;
-    // const goalAmount = goal.goalAmount
-    const goalAmount = 2000;
+    const goalAmount = goal.goalAmount
   
     return (
       <div className="goalTrackingBar">

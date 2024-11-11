@@ -7,6 +7,12 @@ const budgetingSchema = new mongoose.Schema({
   currentAmount: { type: Number, default: 0 },
   refreshTime: { type: String, enum: ['Never', 'Monthly', 'Yearly'], default: 'Never' },
   relatedBookId: { type: mongoose.Schema.Types.ObjectId, ref: 'Book', required: true },
+  budgetId: { 
+    type: String, 
+    unique: true,
+    required: true,
+    default: () => new mongoose.Types.ObjectId().toString()
+  },
   dateCreated: { type: Date, default: Date.now },
 });
 

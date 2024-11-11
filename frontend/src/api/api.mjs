@@ -29,22 +29,6 @@ export function getUser() {
   return send("GET", "/auth/user/", null);
 }
 
-export function addBook(bookName, userId) {
-  return send("POST", "/api/books/", { bookName: bookName, userId: userId });
-}
-
-export function getUserBooks(userId) {
-  return send("GET", `/api/books/${userId}`, null);
-}
-
-export function chooseUserBook(bookId) {
-  return send("GET", `/api/books/${bookId}`, null);
-}
-
-export function deleteBook(bookId, userId) {
-  return send("DELETE", `/api/books/${bookId}`, { userId: userId });
-}
-
 export function addBudgeting(budgetingType, goalAmount, refreshTime, relatedBookId, userId) {
   return send("POST", "/api/budgetings/", { budgetingType: budgetingType, goalAmount: goalAmount, refreshTime: refreshTime, relatedBookId: relatedBookId, userId: userId });
 }
