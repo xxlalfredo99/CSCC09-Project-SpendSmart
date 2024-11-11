@@ -1,4 +1,3 @@
-// routes/transaction.mjs
 import express from 'express';
 import { createTransaction, getTransactions, deleteTransaction, getBooks } from '../controllers/transactionController.mjs';
 import isAuthenticated from '../middlewares/isAuthenticated.mjs';

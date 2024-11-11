@@ -8,7 +8,7 @@ const MyBooksPage = () => {
   useEffect(() => {
     const fetchBooks = async () => {
       try {
-        const response = await fetch('http://localhost:4000/api/books', { // Replace with your backend URL
+        const response = await fetch('http://localhost:4000/api/books', { 
             method: 'GET',
             credentials: 'include',
           });
@@ -38,7 +38,7 @@ const MyBooksPage = () => {
           {books.map((book) => (
             <div key={book._id} className={styles.bookCard}>
               <img
-                src="images/book-cover.png" // Replace with the actual path to the book image
+                src="images/book-cover.png" 
                 alt={`${book.bookName} cover`}
                 className={styles.bookImage}
               />

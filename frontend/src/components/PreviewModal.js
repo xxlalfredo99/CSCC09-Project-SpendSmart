@@ -1,4 +1,3 @@
-// src/components/PreviewModal.js
 
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
@@ -16,42 +15,33 @@ import previewStyles from '../styles/previewModal.module.css';
 const ensureYearInDate = (dateString) => {
   if (!dateString) return '';
 
-  // Regular expression to check for a four-digit year
   const yearRegex = /\b\d{4}\b/;
 
   if (yearRegex.test(dateString)) {
-    // Year is present, ensure it's in 'YYYY-MM-DD' format
     const parts = dateString.split(/[-/.]/);
     if (parts.length === 3) {
       const [year, month, day] = parts;
-      // Ensure each part has leading zeros if needed
       const formattedYear = year.padStart(4, '0');
       const formattedMonth = month.padStart(2, '0');
       const formattedDay = day.padStart(2, '0');
       return `${formattedYear}-${formattedMonth}-${formattedDay}`;
     } else {
-      // Unexpected format, attempt to parse via Date
       const date = new Date(dateString);
       if (isNaN(date)) return '';
       const year = date.getFullYear();
-      const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-based
+      const month = String(date.getMonth() + 1).padStart(2, '0'); 
       const day = String(date.getDate()).padStart(2, '0');
       return `${year}-${month}-${day}`;
     }
   } else {
-    // Year is missing, default to 2024
-    // Replace common delimiters with '-'
     const standardizedDate = dateString.replace(/[\/.]/g, '-').trim();
 
     const parts = standardizedDate.split('-');
 
     if (parts.length === 2) {
-      // Assume format is MM-DD or DD-MM
-      // For simplicity, assume MM-DD
       const [month, day] = parts.map(part => part.padStart(2, '0'));
       return `2024-${month}-${day}`;
     } else if (parts.length === 1) {
-      // Only month is provided
       const month = parts[0].padStart(2, '0');
       return `2024-${month}-01`; // Default to the first day of the month
     } else {

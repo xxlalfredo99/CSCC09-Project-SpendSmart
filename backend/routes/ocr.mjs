@@ -1,4 +1,3 @@
-// routes/ocr.mjs
 import express from 'express';
 import multer from 'multer';
 import { uploadAndExtract, saveTransactions } from '../controllers/ocrController.mjs';
