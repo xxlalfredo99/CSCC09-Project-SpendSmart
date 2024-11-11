@@ -3,15 +3,6 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import previewStyles from '../styles/previewModal.module.css';
 
-/**
- * Utility function to ensure the date string includes a year.
- * If the year is missing, it prepends '2024-' to form '2024-MM-DD'.
- * Supports various input formats like 'MM-DD', 'MM/DD', 'MM.DD', etc.
- * Returns the date in 'YYYY-MM-DD' format.
- * 
- * @param {string} dateString - The original date string.
- * @returns {string} - The formatted date string with year.
- */
 const ensureYearInDate = (dateString) => {
   if (!dateString) return '';
 
@@ -43,9 +34,8 @@ const ensureYearInDate = (dateString) => {
       return `2024-${month}-${day}`;
     } else if (parts.length === 1) {
       const month = parts[0].padStart(2, '0');
-      return `2024-${month}-01`; // Default to the first day of the month
+      return `2024-${month}-01`; 
     } else {
-      // Unexpected format, default to '2024-01-01'
       return '2024-01-01';
     }
   }
@@ -58,10 +48,9 @@ const PreviewModal = ({ extractedData, loading, setShowPreview }) => {
   useEffect(() => {
     if (extractedData) {
       const enrichedData = extractedData.map((transaction) => ({
-        // MongoDB will generate the ID
-        relatedBookId: 'DEFAULT_BOOK_ID', // TODO: Replace with actual logic to get relatedBookId
-        category: 'Other', // Initialized with "Other"
-        tags: [], // Initialized as an empty array
+        relatedBookId: 'DEFAULT_BOOK_ID', 
+        category: 'Other', 
+        tags: [], 
         vendor: transaction.vendor || '',
         amount: transaction.amount || 0.0,
         dateOfTransaction: transaction.date
@@ -72,22 +61,14 @@ const PreviewModal = ({ extractedData, loading, setShowPreview }) => {
     }
   }, [extractedData]);
 
-  /**
-   * Handler to update transaction fields.
-   * @param {number} index - The index of the transaction in the data array.
-   * @param {string} field - The field to update ('vendor', 'amount', 'dateOfTransaction', 'category', 'tags').
-   * @param {string|number} value - The new value for the field.
-   */
   const handleChange = (index, field, value) => {
     const updatedData = [...data];
     if (field === 'tags') {
-      // Split tags by comma and trim whitespace
       updatedData[index][field] = value
         .split(',')
         .map((tag) => tag.trim())
         .filter((tag) => tag);
     } else if (field === 'dateOfTransaction') {
-      // Ensure the date includes a year
       updatedData[index][field] = ensureYearInDate(value) || value;
     } else {
       updatedData[index][field] = value;
@@ -95,20 +76,12 @@ const PreviewModal = ({ extractedData, loading, setShowPreview }) => {
     setData(updatedData);
   };
 
-  /**
-   * Handler to delete a transaction.
-   * @param {number} index - The index of the transaction to delete.
-   */
   const handleDelete = (index) => {
     setData((prevData) => prevData.filter((_, i) => i !== index));
   };
 
-  /**
-   * Handler to save all transactions.
-   * Performs validation before sending data to the backend.
-   */
+
   const handleSave = async () => {
-    // Validate data before sending
     for (let i = 0; i < data.length; i++) {
       const {
         vendor,
@@ -127,7 +100,6 @@ const PreviewModal = ({ extractedData, loading, setShowPreview }) => {
         alert(`Please fill out all required fields for transaction ${i + 1}.`);
         return;
       }
-      // Validate date format
       const dateParts = dateOfTransaction.split('-');
       if (dateParts.length !== 3) {
         alert(`Please enter a valid date in YYYY-MM-DD format for transaction ${i + 1}.`);
@@ -143,18 +115,15 @@ const PreviewModal = ({ extractedData, loading, setShowPreview }) => {
         alert(`Please enter a valid date for transaction ${i + 1}.`);
         return;
       }
-      // Additional validation can be added here (e.g., numerical value for amount)
     }
 
     setIsSaving(true);
     try {
-      // Send POST request for all transactions in a single request
       const response = await axios.post(
         'http://localhost:4000/api/transactions/save',
         { transactions: data },
         {
-          withCredentials: true, // If using cookies for auth
-          // Alternatively, include auth headers if using tokens
+          withCredentials: true, 
         }
       );
 
@@ -172,9 +141,6 @@ const PreviewModal = ({ extractedData, loading, setShowPreview }) => {
     }
   };
 
-  /**
-   * Handler to cancel and close the preview modal.
-   */
   const handleCancel = () => {
     setShowPreview(false);
   };
