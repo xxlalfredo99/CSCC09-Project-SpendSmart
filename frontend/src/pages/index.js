@@ -1,3 +1,4 @@
+// index.js
 import React, { useState } from 'react';
 import Home from './Home';
 import Signup from './Signup';
@@ -8,7 +9,9 @@ import MyBooks from './MyBooks';
 import Reports from './Reports';
 import Budgeting from './Budgeting';
 import Sidebar from '../components/Sidebar';
-import Navbar from '../components/Navbar';
+import styles from '../styles/App.module.css';
+import { PageProvider } from '../context/PageContext';
+import MainContent from '../MainContent';
 
 function App() {
   const [activePage, setActivePage] = useState('Home');
@@ -18,13 +21,13 @@ function App() {
       case 'Home':
         return <Home />;
       case 'Signup':
-        return <Signup onSignupSuccess={() => setActivePage('Signin')} />;
+          return <Signup onSignupSuccess={() => setActivePage('Signin')} />;
       case 'Signin':
-        return <Signin onLoginSuccess={() => setActivePage('Dashboard')} />;
+          return <Signin onLoginSuccess={() => setActivePage('Dashboard')} />;
       case 'Dashboard':
         return <Dashboard />;
       case 'ExpenseTracking':
-        return <ExpenseTrackingPage onNavigate={setActivePage} />;
+        return <ExpenseTrackingPage />;
       case 'MyBooks':
         return <MyBooks />;
       case 'Reports':
@@ -36,21 +39,21 @@ function App() {
     }
   };
 
+  const noSidebarPages = ['Home', 'Signin', 'Signup'];
+
+  const handleLogout = () => {
+    localStorage.removeItem('authToken');
+    setActivePage('Signin');
+  };
+
   return (
-    <div className="App">
-      {activePage !== 'Home' && activePage !== 'Signin' && activePage !== 'Signup' && (
-        <Sidebar onNavigate={setActivePage} />
-      )}
-
-      {(activePage === 'Home' || activePage === 'Signin' || activePage === 'Signup') && (
-        <Navbar onNavigate={setActivePage} />
-      )}
-
-      <main>
-        {renderPage()}
-      </main>
-    </div>
+    <PageProvider>
+      <div className={styles.appContainer}>
+        <MainContent />
+      </div>
+    </PageProvider>
   );
+
 }
 
 export default App;

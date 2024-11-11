@@ -1,0 +1,35 @@
+.appContainer {
+    display: flex;
+  }
+  
+  .mainContent {
+    margin-left: 250px; 
+    padding: 20px;
+    width: calc(100% - 250px);
+    box-sizing: border-box;
+  }
+  
+  @media (max-width: 768px) {
+    .sidebar {
+      width: 200px;
+    }
+  
+    .mainContent {
+      margin-left: 200px;
+      width: calc(100% - 200px);
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .sidebar {
+      width: 100%;
+      height: auto;
+      position: relative;
+    }
+  
+    .mainContent {
+      margin-left: 0;
+      width: 100%;
+    }
+  }
+  

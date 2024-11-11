@@ -1,33 +1,41 @@
+// src/components/Sidebar.js
 import React from 'react';
+import { usePage } from '../context/PageContext';
 import styles from '../styles/sidebar.module.css';
 import { signout } from '../api/api.mjs';
 
-const Sidebar = ({ onNavigate }) => {
+const Sidebar = ({ onLogout }) => {
+  const { activePage, setActivePage } = usePage();
+
+  const menuItems = [
+    { name: 'Dashboard', label: 'Dashboard' },
+    { name: 'ExpenseTracking', label: 'Expense Tracking' },
+    { name: 'MyBooks', label: 'My Books' },
+    { name: 'Reports', label: 'Reports' },
+    { name: 'Budgeting', label: 'Budgeting' },
+  ];
+
   return (
     <aside className={styles.sidebar}>
       <div className={styles.logoSection}>
         <img src="/images/logo.png" alt="SpendSmart Logo" className={styles.logo} />
       </div>
-      <div className={styles.welcomeMessage}>
-        <h2>Hi, Ben!</h2>
-      </div>
       <nav className={styles.menu}>
-        <button onClick={() => onNavigate('Dashboard')} className={styles.menuButton}>Dashboard</button>
-        <button onClick={() => onNavigate('ExpenseTracking')} className={styles.menuButton}>Expense Tracking</button>
-        <button onClick={() => onNavigate('MyBooks')} className={styles.menuButton}>My Books</button>
-        <button onClick={() => onNavigate('Reports')} className={styles.menuButton}>Reports</button>
-        <button onClick={() => onNavigate('Budgeting')} className={styles.menuButton}>Budgeting</button>
+        {menuItems.map((item) => (
+          <button
+            key={item.name}
+            onClick={() => setActivePage(item.name)}
+            className={`${styles.menuButton} ${
+              activePage === item.name ? styles.active : ''
+            }`}
+          >
+            {item.label}
+          </button>
+        ))}
       </nav>
-      <button className={styles.logoutButton} onClick={() => {
-        signout().then((err) => {
-          if (err.message === "Failed to logout.") {
-            alert(err.message);
-            return;
-          }
-          alert(err.message);
-          onNavigate('Signin');
-        });
-      }}>Logout</button>
+      <button className={styles.logoutButton} onClick={onLogout}>
+        Logout
+      </button>
     </aside>
   );
 };
