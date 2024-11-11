@@ -33,8 +33,8 @@ export function addBook(bookName, userId) {
   return send("POST", "/api/books/", { bookName: bookName, userId: userId });
 }
 
-export function getUserBooks() {
-  return send("GET", "/api/books/", null);
+export function getUserBooks(userId) {
+  return send("GET", `/api/books/${userId}`, null);
 }
 
 export function chooseUserBook(bookId) {
@@ -49,20 +49,20 @@ export function addBudgeting(budgetingType, goalAmount, refreshTime, relatedBook
   return send("POST", "/api/budgetings/", { budgetingType: budgetingType, goalAmount: goalAmount, refreshTime: refreshTime, relatedBookId: relatedBookId, userId: userId });
 }
 
-export function getBudgets() {
-  return send("GET", "/api/budgetings/budgets", null);
+export function getBudgets(relatedBookId) {
+	return send("GET", `/api/budgetings/budgets/${relatedBookId}`, null);
 }
 
-export function getBudget() {
-  return send("GET", "/api/budgetings/budgets/one", null);
+export function getBudget(relatedBookId) {
+	return send("GET", `/api/budgetings/budgets/one/${relatedBookId}`, null);
+} 
+
+export function getGoals(relatedBookId) {
+	return send("GET", `/api/budgetings/goals/${relatedBookId}`, null);
 }
 
-export function getGoals() {
-  return send("GET", "/api/budgetings/goals", null);
-}
-
-export function getGoal() {
-  return send("GET", "/api/budgetings/goals/one", null);
+export function getGoal(relatedBookId) {
+	return send("GET", `/api/budgetings/goals/one/${relatedBookId}`, null);
 }
 
 export function updateBudgetings(changeAmount, relatedBookId, userId) {

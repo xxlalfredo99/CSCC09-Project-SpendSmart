@@ -29,9 +29,7 @@ export const createBook = async (req, res) => {
 
 export const getUserBooks = async (req, res) => {
   try {
-    if (!("userId" in req.body))
-      return res.status(408).end("userId is missing");
-    const userId = req.body.userId;
+    const userId = req.params.userId;
 
     const books = await Book.find({ ownerId: userId }).sort({ dateCreated: 1 });
     res.status(201).json({ books });

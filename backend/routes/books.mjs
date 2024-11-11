@@ -5,7 +5,7 @@ import isAuthenticated from '../middlewares/isAuthenticated.mjs';
 const router = express.Router();
 
 router.post('/', isAuthenticated, createBook);
-router.get('/', isAuthenticated, getUserBooks);
+router.get('/:userId', isAuthenticated, getUserBooks);
 router.get('/:bookId', isAuthenticated, chooseUserBook);
 router.delete('/:bookId', isAuthenticated, deleteBook);
 
