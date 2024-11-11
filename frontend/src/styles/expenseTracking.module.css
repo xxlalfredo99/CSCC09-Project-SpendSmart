@@ -1,0 +1,376 @@
+.pageLayout {
+  display: grid;
+  grid-template-columns: 20% 15% 63%;
+  column-gap: 1rem;
+  row-gap: 2rem;
+  align-items: flex-start;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 1rem;
+}
+
+.sidebar {
+  grid-column: 1 / 2;
+}
+
+.dropdown {
+  grid-column: 2 / 3;
+  position: relative; 
+}
+
+.expenseTracking {
+  grid-column: 3 / 4;
+  padding: 2rem;
+  background-color: #f9f9f2;
+  border: 0.2rem solid #c1d4c9;
+  border-radius: 1rem;
+  width: 100%; 
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.titles {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #4a4a4a;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.activeTitle {
+  background-color: #c1d4c9;
+  color: #ffffff;
+}
+
+.innerMainContent {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  width: 100%;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.calculatorContainer {
+  background-color: #FFF7D1;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex: 1;
+  min-width: 300px;
+  box-sizing: border-box;
+}
+
+.dropdownButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #eaeaea;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #4a4a4a;
+  border: none;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  width: 100%;
+  max-width: 20rem;
+}
+
+.dropdownIcon {
+  width: 1rem;
+  height: 1rem;
+  margin-left: 0.5rem;
+}
+
+.dropdownContent {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #eaeaea;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0;
+  width: 100%;
+  max-width: 20rem;
+  box-shadow: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+.dropdownContent p {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #4a4a4a;
+  cursor: pointer;
+}
+
+.dropdownContent p + p {
+  border-top: 0.15rem solid #C9E9D2;
+}
+
+.dropdownContent p:hover {
+  background-color: #dcdcdc;
+}
+
+.categoryButtons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
+  gap: 1rem;
+  text-align: center;
+}
+
+.categoryButton {
+  background-color: #ffffff;
+  border: 0.15rem solid #cfcfcf;
+  border-radius: 50%;
+  width: 4rem;
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  cursor: pointer;
+  color: #4a4a4a;
+  transition: background-color 0.3s, color 0.3s;
+  overflow: hidden;
+  text-align: center;
+  padding: 0.2rem;
+}
+
+.categoryButton:hover {
+  background-color: #dcdcdc;
+}
+
+.selectedCategory {
+  background-color: #FFE3E3;
+  border-color: #ff9999;
+}
+
+.expenseInputSection {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.input {
+  flex: 1;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 0.1rem solid #d3d3d3;
+  border-radius: 0.5rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.amountDisplay {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #4a4a4a;
+  flex-basis: auto;
+}
+
+.receiptButton {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.receiptButton .icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  width: 100%;
+}
+
+.keypadButton {
+  font-size: 1.2rem;
+  padding: 1.5rem;
+  border: 0.1rem solid #d3d3d3;
+  background-color: #ffffff;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  color: #4a4a4a;
+  width: 100%;
+  height: 100%;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.keypadButton:hover {
+  background-color: #dcdcdc;
+}
+
+.backspaceButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0.1rem solid #d3d3d3;
+  background-color: #ffffff;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  width: 100%;
+  height: 100%;
+  transition: background-color 0.3s;
+}
+
+.backspaceButton:hover {
+  background-color: #dcdcdc;
+}
+
+.backspaceButton .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.submitDateContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 15rem;
+  align-items: flex-start; 
+}
+
+.dateInput {
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 0.1rem solid #d3d3d3;
+  border-radius: 0.5rem;
+  width: 100%;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.submitButton {
+  background-color: #ffcccc;
+  color: #4a4a4a;
+  border: 0.1rem solid #d3d3d3;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+  width: 100%;
+}
+
+.submitButton:hover {
+  background-color: #ff9999;
+  color: #ffffff;
+}
+
+@media (max-width: 1200px) {
+  .pageLayout {
+    grid-template-columns: 20% 15% 64%;
+    gap: 1rem;
+    padding: 0.5rem;
+  }
+
+  .expenseTracking {
+    max-width: 100%;
+    padding: 1.5rem;
+  }
+
+  .innerMainContent {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+
+  .submitDateContainer {
+    max-width: 12rem;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .pageLayout {
+    grid-template-columns: 100%; 
+    gap: 1rem;
+    padding: 0.5rem;
+  }
+
+  .dropdown {
+    grid-column: 1 / 2; 
+  }
+
+  .expenseTracking {
+    grid-column: 1 / 2; 
+    padding: 1rem;
+  }
+
+  .innerMainContent {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .submitDateContainer {
+    max-width: 100%;
+    width: 100%;
+    align-items: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .titles {
+    gap: 1rem;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .categoryButtons {
+    grid-template-columns: repeat(auto-fit, minmax(4rem, 1fr));
+    gap: 0.5rem;
+  }
+
+  .categoryButton {
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 0.7rem;
+  }
+
+  .keypadButton {
+    padding: 1rem;
+    font-size: 1rem;
+  }
+
+  .submitDateContainer {
+    max-width: 100%;
+    width: 100%;
+    align-items: center;
+  }
+
+  .dropdownButton {
+    max-width: 100%;
+  }
+
+  .calculatorContainer {
+    padding: 1rem;
+  }
+
+  .expenseTracking {
+    padding: 1rem;
+  }
+}
