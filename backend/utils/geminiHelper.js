@@ -1,32 +1,21 @@
-// utils/geminiHelper.js
-
 import { GoogleGenerativeAI } from "@google/generative-ai";
-
-// Utility function to ensure the date includes a year (defaults to 2024 if missing)
 const ensureYearInDate = (dateString) => {
-  // Regular expression to check for a four-digit year
   const yearRegex = /\b\d{4}\b/;
 
   if (!yearRegex.test(dateString)) {
-    // Append the default year
-    // Check if the date string already has a month and day
     const parts = dateString.trim().split(/[-\/\.]/);
     if (parts.length === 2) {
-      // Assume format is MM-DD or DD-MM
       dateString += '-2024';
     } else if (parts.length === 1) {
-      // Assume only month is provided
       dateString += '-01-2024';
     } else {
-      // If format is unexpected, default to 2024-01-01
       return '2024-01-01';
     }
   }
 
   const date = new Date(dateString);
-  if (isNaN(date)) return ''; // Return empty string if invalid date
+  if (isNaN(date)) return '';
 
-  // Format to 'YYYY-MM-DD'
   return date.toISOString().split('T')[0];
 };
 
@@ -54,7 +43,6 @@ const processOcrDataWithGemini = async ({ text, prompt }) => {
       throw new Error("Failed to parse AI response as JSON");
     }
 
-    // Ensure each transaction's date includes a year
     parsedData = parsedData.map((transaction, index) => {
       if (!transaction.date) {
         throw new Error(`Missing date for transaction ${index + 1}`);

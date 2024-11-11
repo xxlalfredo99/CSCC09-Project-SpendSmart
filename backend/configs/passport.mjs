@@ -1,14 +1,11 @@
-// configs/passport.mjs
-
 import passport from 'passport';
 import { Strategy as LocalStrategy } from 'passport-local';
 import { compare } from 'bcrypt';
 import User from '../models/User.mjs';
 
-// Configure Passport Local Strategy
 passport.use(
   new LocalStrategy(
-    { usernameField: 'email' }, // Specify that the username field is 'email'
+    { usernameField: 'email' }, 
     async (email, password, done) => {
       try {
         const user = await User.findOne({ email });
@@ -32,7 +29,6 @@ passport.use(
   )
 );
 
-// Serialize and deserialize user
 passport.serializeUser((user, done) => done(null, user._id));
 
 passport.deserializeUser(async (_id, done) => {
@@ -44,7 +40,6 @@ passport.deserializeUser(async (_id, done) => {
   }
 });
 
-// Middleware to check authentication
 const isAuthenticated = (req, res, next) => {
   if (req.isAuthenticated()) {
     console.log('req.session:', req.session);
