@@ -1,5 +1,3 @@
-// transactionController.mjs
-
 import Transaction from '../models/Transaction.mjs';
 import Book from '../models/Book.mjs';
 

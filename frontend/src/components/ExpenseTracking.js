@@ -58,33 +58,27 @@ const ExpenseTracking = () => {
     fetchBooks();
   }, []);
 
-  // Toggle Dropdown Visibility
   const toggleDropdown = () => {
     setIsDropdownOpen(prev => !prev);
   };
 
-  // Handle Book Selection from Dropdown
   const handleSelectBook = (book) => {
     setSelectedBook(book);
     setIsDropdownOpen(false); 
   };
 
-  // Handle Number/Button Clicks for Amount Input
   const handleNumberClick = (num) => {
     setAmount(prev => (prev === '0.00' ? num.toString() : prev + num));
   };
 
-  // Handle Clearing the Amount Input
   const handleClear = () => {
     setAmount('0.00');
   };
 
-  // Handle Category Selection
   const handleCategoryClick = (category) => {
     setSelectedCategory(prevCategory => (prevCategory === category ? null : category));
   };
 
-  // Handle Form Submission
   const handleSubmit = async () => {
     if (!selectedCategory) {
       alert('Please select a category before submitting.');
@@ -95,14 +89,12 @@ const ExpenseTracking = () => {
       return;
     }
 
-    // Prepare the data to be submitted
     const expenseData = {
       amount: parseFloat(amount),
       vendor,
       date,
       category: selectedCategory,
       bookId: selectedBook?._id,
-      // Add other necessary fields here
     };
 
     try {
@@ -110,10 +102,8 @@ const ExpenseTracking = () => {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          // Include Authorization header if required
-          // 'Authorization': `Bearer ${token}`,
         },
-        credentials: 'include', // Include cookies if needed
+        credentials: 'include', 
         body: JSON.stringify(expenseData),
       });
 
@@ -124,19 +114,16 @@ const ExpenseTracking = () => {
 
       const data = await response.json();
       alert('Expense submitted successfully!');
-      // Reset form fields if needed
       setAmount('0.00');
       setVendor('');
       setDate('');
       setSelectedCategory(null);
-      // Optionally, refresh the books or transactions list
     } catch (error) {
       console.error('Error submitting expense:', error);
       alert(`Failed to submit expense: ${error.message}`);
     }
   };
 
-  // Handle File Selection for Upload
   const handleFileChange = (event) => {
     const selectedFile = event.target.files[0];
     if (selectedFile) {
@@ -146,7 +133,6 @@ const ExpenseTracking = () => {
     }
   };
 
-  // Handle File Upload and OCR Processing
   const handleUpload = async (selectedFile) => {
     if (!selectedFile) {
       alert('Please select a file to upload.');
@@ -164,7 +150,7 @@ const ExpenseTracking = () => {
       const response = await fetch(`${BASE_URL}/api/ocr/upload`, {
         method: 'POST',
         body: formData,
-        credentials: 'include', // Include cookies if needed
+        credentials: 'include', 
       });
 
       if (!response.ok) {
@@ -184,7 +170,6 @@ const ExpenseTracking = () => {
     }
   };
 
-  // Determine Placeholder Text Based on Selected Tab
   const inputPlaceholder = selectedTab === 'Expense' 
     ? "Enter the transaction vendor name" 
     : "Enter the source of income";
