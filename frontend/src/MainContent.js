@@ -12,6 +12,8 @@ import Reports from './pages/Reports';
 import Budgeting from './pages/Budgeting';
 import styles from './styles/mainContent.module.css';
 
+import {signout} from './api/api.mjs';
+
 function MainContent() {
   const { activePage, setActivePage } = usePage();
 
@@ -43,7 +45,17 @@ function MainContent() {
   return (
     <div className={styles.mainContentContainer}>
       {!(noSidebarPages.includes(activePage)) && (
-        <Sidebar onLogout={() => setActivePage('Signin')} />
+        <Sidebar onLogout={() => {
+          signout().then((res) => {
+            if (res.message === "Failed to logout.") {
+              alert(res.message);
+              return;
+            }
+            alert(res.message);
+            setActivePage('Home');
+            renderPage();
+          });
+        }} />
       )}
 
       {(noSidebarPages.includes(activePage)) && (
