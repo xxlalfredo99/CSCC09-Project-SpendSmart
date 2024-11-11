@@ -8,6 +8,7 @@ import MyBooks from './MyBooks';
 import Reports from './Reports';
 import Budgeting from './Budgeting';
 import Sidebar from '../components/Sidebar';
+import Navbar from '../components/Navbar';
 
 function App() {
   const [activePage, setActivePage] = useState('Home');
@@ -17,9 +18,9 @@ function App() {
       case 'Home':
         return <Home />;
       case 'Signup':
-        return <Signup />;
+        return <Signup onSignupSuccess={() => setActivePage('Signin')} />;
       case 'Signin':
-        return <Signin />;
+        return <Signin onLoginSuccess={() => setActivePage('Dashboard')} />;
       case 'Dashboard':
         return <Dashboard />;
       case 'ExpenseTracking':
@@ -41,19 +42,8 @@ function App() {
         <Sidebar onNavigate={setActivePage} />
       )}
 
-      {activePage === 'Home' && (
-        <header className="top-menu">
-          <img src="/images/logo.png" alt="SpendSmart Logo" className="logo" />
-          <nav>
-            <button onClick={() => setActivePage('Home')}>Home</button>
-            <button onClick={() => setActivePage('Signup')}>Signup</button>
-            <button onClick={() => setActivePage('Signin')}>Signin</button>
-            <button onClick={() => setActivePage('ExpenseTracking')} className="temp-button">
-              Go to Expense Tracking
-            </button>
-            <button onClick={() => setActivePage('Budgeting')}>Budgeting</button>
-          </nav>
-        </header>
+      {(activePage === 'Home' || activePage === 'Signin' || activePage === 'Signup') && (
+        <Navbar onNavigate={setActivePage} />
       )}
 
       <main>

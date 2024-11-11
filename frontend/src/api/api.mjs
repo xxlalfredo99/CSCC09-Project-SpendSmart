@@ -1,22 +1,36 @@
-function send(method, url, data){
-    return fetch(`${process.env.NEXT_PUBLIC_BACKEND}${url}`, {
-        method: method,
-        headers: {"Content-Type": "application/json"},
-        body: (data)? JSON.stringify(data): null,
-    })
+import dotenv from "dotenv";
+dotenv.config();
+
+const backend = process.env.BACKEND || "http://localhost:4000";
+
+function send(method, url, data) {
+  return fetch(`${backend}${url}`, {
+    method: method,
+    headers: { "Content-Type": "application/json" },
+    body: (data) ? JSON.stringify(data) : null,
+    credentials: "include"
+  })
     .then(x => x.json())
 }
 
-export function getUserId() {
-  return Promise.resolve('6730cf9350ecf132bdd0c8e8');
+export function signup(name, email, password, age) {
+  return send("POST", "/auth/signup/", { type: "Native", name: name, email: email, password: password, age: age });
 }
 
-export function getBookId() {
-  return Promise.resolve('6731259687fa86755d65c54b');
+export function signin(email, password) {
+  return send("POST", "/auth/signin/", { type: "Native", email: email, password: password });
+}
+
+export function signout() {
+  return send("POST", "/auth/signout/", null);
+}
+
+export function getUser() {
+  return send("GET", "/auth/user/", null);
 }
 
 export function addBook(bookName, userId) {
-  return send("POST", "/api/books/", {bookName: bookName, userId: userId});
+  return send("POST", "/api/books/", { bookName: bookName, userId: userId });
 }
 
 export function getUserBooks(userId) {
@@ -28,11 +42,11 @@ export function chooseUserBook(bookId) {
 }
 
 export function deleteBook(bookId, userId) {
-  return send("DELETE", `/api/books/${bookId}`, {userId: userId});
+  return send("DELETE", `/api/books/${bookId}`, { userId: userId });
 }
 
 export function addBudgeting(budgetingType, goalAmount, refreshTime, relatedBookId, userId) {
-  return send("POST", "/api/budgetings/", {budgetingType: budgetingType, goalAmount: goalAmount, refreshTime: refreshTime, relatedBookId: relatedBookId, userId: userId});
+  return send("POST", "/api/budgetings/", { budgetingType: budgetingType, goalAmount: goalAmount, refreshTime: refreshTime, relatedBookId: relatedBookId, userId: userId });
 }
 
 export function getBudgets(relatedBookId) {
@@ -52,9 +66,9 @@ export function getGoal(relatedBookId) {
 }
 
 export function updateBudgetings(changeAmount, relatedBookId, userId) {
-  return send("PATCH", "/api/budgetings/", {changeAmount: changeAmount, relatedBookId: relatedBookId, userId: userId});
+  return send("PATCH", "/api/budgetings/", { changeAmount: changeAmount, relatedBookId: relatedBookId, userId: userId });
 }
 
 export function deleteBudgeting(budgetingId, relatedBookId, userId) {
-	return send("DELETE", `/api/budgetings/${budgetingId}`, {relatedBookId: relatedBookId, userId: userId});
+  return send("DELETE", `/api/budgetings/${budgetingId}`, { relatedBookId: relatedBookId, userId: userId });
 }

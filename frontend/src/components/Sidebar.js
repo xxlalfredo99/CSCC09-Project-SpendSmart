@@ -1,5 +1,6 @@
 import React from 'react';
 import styles from '../styles/sidebar.module.css';
+import { signout } from '../api/api.mjs';
 
 const Sidebar = ({ onNavigate }) => {
   return (
@@ -17,7 +18,16 @@ const Sidebar = ({ onNavigate }) => {
         <button onClick={() => onNavigate('Reports')} className={styles.menuButton}>Reports</button>
         <button onClick={() => onNavigate('Budgeting')} className={styles.menuButton}>Budgeting</button>
       </nav>
-      <button className={styles.logoutButton} onClick={() => onNavigate('Signin')}>Logout</button>
+      <button className={styles.logoutButton} onClick={() => {
+        signout().then((err) => {
+          if (err.message === "Failed to logout.") {
+            alert(err.message);
+            return;
+          }
+          alert(err.message);
+          onNavigate('Signin');
+        });
+      }}>Logout</button>
     </aside>
   );
 };
