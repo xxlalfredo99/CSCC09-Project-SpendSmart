@@ -1,10 +1,12 @@
 .pageLayout {
   display: grid;
-  grid-template-columns: 20% 2rem 15% 2rem 63%;
-  gap: 0; 
+  grid-template-columns: 20% 15% 63%;
+  column-gap: 1rem;
+  row-gap: 2rem;
   align-items: flex-start;
   width: 100%;
   box-sizing: border-box;
+  padding: 1rem;
 }
 
 .sidebar {
@@ -12,12 +14,12 @@
 }
 
 .dropdown {
-  grid-column: 3 / 4;
+  grid-column: 2 / 3;
   position: relative; 
 }
 
 .expenseTracking {
-  grid-column: 5 / 6;
+  grid-column: 3 / 4;
   padding: 2rem;
   background-color: #f9f9f2;
   border: 0.2rem solid #c1d4c9;
@@ -28,6 +30,7 @@
   flex-direction: column;
   align-items: center;
   box-sizing: border-box;
+  overflow: hidden;
 }
 
 .titles {
@@ -35,6 +38,7 @@
   justify-content: center;
   gap: 2rem;
   margin-bottom: 1.5rem;
+  flex-wrap: wrap;
 }
 
 .title {
@@ -280,11 +284,14 @@
 
 @media (max-width: 1200px) {
   .pageLayout {
-    grid-template-columns: 20% 1rem 15% 1rem 64%;
+    grid-template-columns: 20% 15% 64%;
+    gap: 1rem;
+    padding: 0.5rem;
   }
 
   .expenseTracking {
     max-width: 100%;
+    padding: 1.5rem;
   }
 
   .innerMainContent {
@@ -302,6 +309,7 @@
   .pageLayout {
     grid-template-columns: 100%; 
     gap: 1rem;
+    padding: 0.5rem;
   }
 
   .dropdown {
@@ -356,5 +364,13 @@
 
   .dropdownButton {
     max-width: 100%;
+  }
+
+  .calculatorContainer {
+    padding: 1rem;
+  }
+
+  .expenseTracking {
+    padding: 1rem;
   }
 }
