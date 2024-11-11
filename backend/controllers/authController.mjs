@@ -20,7 +20,6 @@ export const createUser = async (req, res) => {
       const existingUser = await User.findOne({ email });
 
       if (existingUser) {
-        console.log(existingUser);
         return res.status(400).json({ message: 'User already exists.' });
       }
 
@@ -34,7 +33,7 @@ export const createUser = async (req, res) => {
         age,
       });
       await user.save();
-      res.status(201).json(user);
+      res.status(201).json({ message: 'User created successfully.', user });
     }
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -87,4 +86,8 @@ export const logoutUser = async (req, res) => {
     }
     res.status(200).json({ message: 'Logout successful.' });
   });
+};
+
+export const getUser = async (req, res) => {
+  res.status(200).json({ user: req.session.passport.user });
 };

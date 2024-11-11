@@ -2,6 +2,9 @@ import { createServer } from "http";
 import express from "express";
 import session from "express-session";
 import dotenv from "dotenv";
+import cors from "cors";
+
+
 import authRoutes from "./routes/auth.mjs";
 import transactionRoutes from "./routes/transaction.mjs";
 import bookRoutes from "./routes/books.mjs";
@@ -10,10 +13,16 @@ import passportConfig from "./configs/passport.mjs";
 
 dotenv.config();
 
-const app = express();
+const corsOptions = {
+  origin: process.env.FRONTEND_URL,
+  credentials: true,
+};
 
+const app = express();
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
+app.use(cors(corsOptions));
+
 app.use(
   session({
     secret: process.env.SESSION_SECRET,
