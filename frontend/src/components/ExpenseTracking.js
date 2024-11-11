@@ -24,7 +24,6 @@ const ExpenseTracking = () => {
   const [books, setBooks] = useState([]);
   const [selectedBook, setSelectedBook] = useState(null);
 
-  // Fetch Books on Component Mount
   useEffect(() => {
     const fetchBooks = async () => {
       try {
@@ -32,19 +31,17 @@ const ExpenseTracking = () => {
           method: 'GET',
           headers: {
             'Content-Type': 'application/json',
-            // Include Authorization header if required
-            // 'Authorization': `Bearer ${token}`,
           },
-          credentials: 'include', // Important for sending cookies
+          credentials: 'include', 
         });
-
+  
         if (!response.ok) {
           const errorText = await response.text();
           throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
         }
-
+  
         const data = await response.json();
-
+  
         setBooks(data.books);
         const dailyExpensesBook = data.books.find(book => book.bookName === 'Daily Expenses');
         if (dailyExpensesBook) {
@@ -57,7 +54,7 @@ const ExpenseTracking = () => {
         alert(`Failed to fetch books: ${error.message}`);
       }
     };
-
+  
     fetchBooks();
   }, []);
 

@@ -12,16 +12,16 @@ import Budgeting from './pages/Budgeting';
 import styles from './styles/mainContent.module.css';
 
 function MainContent() {
-  const { activePage } = usePage();
+  const { activePage, setActivePage } = usePage(); 
 
   const renderPage = () => {
     switch (activePage) {
       case 'Home':
         return <Home />;
       case 'Signin':
-        return <SigninPage />;
+        return <SigninPage />; 
       case 'Signup':
-        return <SignupPage />;
+        return <SignupPage />; 
       case 'Dashboard':
         return <Dashboard />;
       case 'ExpenseTracking':
@@ -40,7 +40,7 @@ function MainContent() {
   return (
     <div className={styles.mainContentContainer}>
       {activePage !== 'Home' && activePage !== 'Signin' && activePage !== 'Signup' && (
-        <Sidebar onLogout={() => console.log('Logout')} />
+        <Sidebar onLogout={() => setActivePage('Signin')} /> 
       )}
       <main className={styles.mainContent}>{renderPage()}</main>
     </div>

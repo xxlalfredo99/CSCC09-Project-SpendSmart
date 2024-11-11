@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { signin } from "../api/api.mjs";
 import styles from '../styles/signin.module.css';
+import { usePage } from '../context/PageContext'; 
 
-const Signin = ({ onLoginSuccess }) => {
+const Signin = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const { setActivePage } = usePage(); 
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -15,8 +17,11 @@ const Signin = ({ onLoginSuccess }) => {
         alert(res.message);
       } else {
         alert(res.message);
-        onLoginSuccess();
+        setActivePage('Dashboard'); 
       }
+    }).catch((error) => {
+      console.error("Login error:", error);
+      alert("An error occurred during login. Please try again.");
     });
   };
 

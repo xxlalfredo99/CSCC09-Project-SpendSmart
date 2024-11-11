@@ -1,14 +1,16 @@
-// controllers/bookController.mjs
-
 import Book from '../models/Book.mjs'; 
 import mongoose from 'mongoose';
 
 export const getBooks = async (req, res) => {
   try {
-    const userId = req.user.id; 
+    const userId = req.session.passport.user;
+    
+    if (!userId) {
+      return res.status(401).json({ message: 'Unauthorized: User ID not found.' });
+    }
+
     let books = await Book.find({ ownerId: userId });
 
-    // If no books exist, create "Daily Expenses" automatically
     if (books.length === 0) {
       const dailyExpensesBook = new Book({
         bookName: 'Daily Expenses',
@@ -35,11 +37,14 @@ export const createBook = async (req, res) => {
       return res.status(400).json({ message: 'Book name is required.' });
     }
 
-    const userId = req.user.id; 
+    const userId = req.session.passport.user;
+    if (!userId) {
+      return res.status(401).json({ message: 'Unauthorized: User ID not found.' });
+    }
 
     const newBook = new Book({
       bookName,
-      ownerId: userId, // Corrected field
+      ownerId: userId,
     });
 
     await newBook.save();
@@ -59,10 +64,13 @@ export const updateBook = async (req, res) => {
       return res.status(400).json({ message: 'Invalid book ID.' });
     }
 
-    const userId = req.user.id; 
+    const userId = req.session.passport.user;
+    if (!userId) {
+      return res.status(401).json({ message: 'Unauthorized: User ID not found.' });
+    }
 
     const book = await Book.findOneAndUpdate(
-      { _id: id, ownerId: userId }, // Corrected field
+      { _id: id, ownerId: userId },
       { bookName },
       { new: true }
     );
@@ -86,9 +94,12 @@ export const deleteBook = async (req, res) => {
       return res.status(400).json({ message: 'Invalid book ID.' });
     }
 
-    const userId = req.user.id; 
+    const userId = req.session.passport.user;
+    if (!userId) {
+      return res.status(401).json({ message: 'Unauthorized: User ID not found.' });
+    }
 
-    const book = await Book.findOneAndDelete({ _id: id, ownerId: userId }); // Corrected field
+    const book = await Book.findOneAndDelete({ _id: id, ownerId: userId });
 
     if (!book) {
       return res.status(404).json({ message: 'Book not found.' });
