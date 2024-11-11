@@ -1,10 +1,26 @@
+// controllers/bookController.mjs
+
 import Book from '../models/Book.mjs'; 
 import mongoose from 'mongoose';
 
 export const getBooks = async (req, res) => {
   try {
     const userId = req.user.id; 
-    const books = await Book.find({ user: userId });
+    let books = await Book.find({ ownerId: userId });
+
+    // If no books exist, create "Daily Expenses" automatically
+    if (books.length === 0) {
+      const dailyExpensesBook = new Book({
+        bookName: 'Daily Expenses',
+        ownerId: userId,
+      });
+
+      await dailyExpensesBook.save();
+      books.push(dailyExpensesBook);
+
+      console.log(`Default book "Daily Expenses" created for user ${userId}.`);
+    }
+
     res.status(200).json({ books });
   } catch (error) {
     console.error('Error fetching books:', error);
@@ -23,7 +39,7 @@ export const createBook = async (req, res) => {
 
     const newBook = new Book({
       bookName,
-      user: userId,
+      ownerId: userId, // Corrected field
     });
 
     await newBook.save();
@@ -46,7 +62,7 @@ export const updateBook = async (req, res) => {
     const userId = req.user.id; 
 
     const book = await Book.findOneAndUpdate(
-      { _id: id, user: userId },
+      { _id: id, ownerId: userId }, // Corrected field
       { bookName },
       { new: true }
     );
@@ -72,7 +88,7 @@ export const deleteBook = async (req, res) => {
 
     const userId = req.user.id; 
 
-    const book = await Book.findOneAndDelete({ _id: id, user: userId });
+    const book = await Book.findOneAndDelete({ _id: id, ownerId: userId }); // Corrected field
 
     if (!book) {
       return res.status(404).json({ message: 'Book not found.' });

@@ -1,10 +1,15 @@
+// src/components/ExpenseTracking.js
+
 import React, { useState, useEffect } from 'react';
-import axiosInstance from '../utils/axiosConfig'; 
 import styles from '../styles/expenseTracking.module.css';
 import PreviewModal from '../components/PreviewModal';
 import Sidebar from '../components/Sidebar';
 
+// Define your base URL (preferably using environment variables)
+const BASE_URL = process.env.REACT_APP_API_BASE_URL || 'http://localhost:4000'; // Replace with your actual backend URL
+
 const ExpenseTracking = () => {
+  // State Variables
   const [amount, setAmount] = useState('0.00');
   const [vendor, setVendor] = useState('');
   const [date, setDate] = useState('');
@@ -19,49 +24,71 @@ const ExpenseTracking = () => {
   const [books, setBooks] = useState([]);
   const [selectedBook, setSelectedBook] = useState(null);
 
+  // Fetch Books on Component Mount
   useEffect(() => {
     const fetchBooks = async () => {
       try {
-        const response = await axiosInstance.get('/api/books');
+        const response = await fetch(`${BASE_URL}/api/books`, {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
+            // Include Authorization header if required
+            // 'Authorization': `Bearer ${token}`,
+          },
+          credentials: 'include', // Important for sending cookies
+        });
 
-        setBooks(response.data.books);
-        const dailyExpensesBook = response.data.books.find(book => book.bookName === 'Daily Expenses');
+        if (!response.ok) {
+          const errorText = await response.text();
+          throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+        }
+
+        const data = await response.json();
+
+        setBooks(data.books);
+        const dailyExpensesBook = data.books.find(book => book.bookName === 'Daily Expenses');
         if (dailyExpensesBook) {
           setSelectedBook(dailyExpensesBook);
-        } else if (response.data.books.length > 0) {
-          setSelectedBook(response.data.books[0]); 
+        } else if (data.books.length > 0) {
+          setSelectedBook(data.books[0]); 
         }
       } catch (error) {
         console.error('Error fetching books:', error);
-        alert('Failed to fetch books. Please try again.');
+        alert(`Failed to fetch books: ${error.message}`);
       }
     };
 
     fetchBooks();
   }, []);
 
+  // Toggle Dropdown Visibility
   const toggleDropdown = () => {
-    setIsDropdownOpen((prev) => !prev);
+    setIsDropdownOpen(prev => !prev);
   };
 
+  // Handle Book Selection from Dropdown
   const handleSelectBook = (book) => {
     setSelectedBook(book);
     setIsDropdownOpen(false); 
   };
 
+  // Handle Number/Button Clicks for Amount Input
   const handleNumberClick = (num) => {
-    setAmount((prev) => (prev === '0.00' ? num.toString() : prev + num));
+    setAmount(prev => (prev === '0.00' ? num.toString() : prev + num));
   };
 
+  // Handle Clearing the Amount Input
   const handleClear = () => {
     setAmount('0.00');
   };
 
+  // Handle Category Selection
   const handleCategoryClick = (category) => {
     setSelectedCategory(prevCategory => (prevCategory === category ? null : category));
   };
 
-  const handleSubmit = () => {
+  // Handle Form Submission
+  const handleSubmit = async () => {
     if (!selectedCategory) {
       alert('Please select a category before submitting.');
       return;
@@ -70,9 +97,49 @@ const ExpenseTracking = () => {
       alert('Please enter a date before submitting.');
       return;
     }
-    alert('Submit Successfully');
+
+    // Prepare the data to be submitted
+    const expenseData = {
+      amount: parseFloat(amount),
+      vendor,
+      date,
+      category: selectedCategory,
+      bookId: selectedBook?._id,
+      // Add other necessary fields here
+    };
+
+    try {
+      const response = await fetch(`${BASE_URL}/api/transactions`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          // Include Authorization header if required
+          // 'Authorization': `Bearer ${token}`,
+        },
+        credentials: 'include', // Include cookies if needed
+        body: JSON.stringify(expenseData),
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+      }
+
+      const data = await response.json();
+      alert('Expense submitted successfully!');
+      // Reset form fields if needed
+      setAmount('0.00');
+      setVendor('');
+      setDate('');
+      setSelectedCategory(null);
+      // Optionally, refresh the books or transactions list
+    } catch (error) {
+      console.error('Error submitting expense:', error);
+      alert(`Failed to submit expense: ${error.message}`);
+    }
   };
 
+  // Handle File Selection for Upload
   const handleFileChange = (event) => {
     const selectedFile = event.target.files[0];
     if (selectedFile) {
@@ -82,6 +149,7 @@ const ExpenseTracking = () => {
     }
   };
 
+  // Handle File Upload and OCR Processing
   const handleUpload = async (selectedFile) => {
     if (!selectedFile) {
       alert('Please select a file to upload.');
@@ -96,23 +164,30 @@ const ExpenseTracking = () => {
     console.log("Modal and loading should now be visible.");
 
     try {
-      const response = await axios.post('/api/ocr/upload', formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
+      const response = await fetch(`${BASE_URL}/api/ocr/upload`, {
+        method: 'POST',
+        body: formData,
+        credentials: 'include', // Include cookies if needed
       });
-      
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+      }
+
+      const data = await response.json();
       console.log("File upload completed, setting extracted data.");
-      setExtractedData(response.data.finalData); 
+      setExtractedData(data.finalData); 
     } catch (error) {
       console.error('Error uploading file:', error);
-      alert('Failed to upload and extract data. Please try again.');
+      alert(`Failed to upload and extract data: ${error.message}`);
     } finally {
       setLoading(false); 
       console.log("Loading set to false.");
     }
   };
 
+  // Determine Placeholder Text Based on Selected Tab
   const inputPlaceholder = selectedTab === 'Expense' 
     ? "Enter the transaction vendor name" 
     : "Enter the source of income";

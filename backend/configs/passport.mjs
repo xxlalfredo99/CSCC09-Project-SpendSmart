@@ -1,3 +1,5 @@
+// configs/passport.mjs
+
 import passport from 'passport';
 import { Strategy as LocalStrategy } from 'passport-local';
 import { compare } from 'bcrypt';
@@ -5,32 +7,51 @@ import User from '../models/User.mjs';
 
 // Configure Passport Local Strategy
 passport.use(
-  new LocalStrategy((email, password, done) => {
-    const user = User.findOne({ email });
+  new LocalStrategy(
+    { usernameField: 'email' }, // Specify that the username field is 'email'
+    async (email, password, done) => {
+      try {
+        const user = await User.findOne({ email });
 
-    if (!user) {
-      return res.status(404).json({ message: 'User not found.' });
+        if (!user) {
+          return done(null, false, { message: 'User not found.' });
+        }
+
+        const isMatch = await compare(password, user.password);
+
+        if (!isMatch) {
+          return done(null, false, { message: 'Invalid credentials.' });
+        }
+
+        return done(null, user);
+      } catch (error) {
+        console.error('Error in LocalStrategy:', error);
+        return done(error);
+      }
     }
-
-    const isMatch = compare(password, user.password);
-
-    if (!isMatch) {
-      return res.status(400).json({ message: 'Invalid credentials.' });
-    }
-    return done(null, user);
-  })
+  )
 );
 
 // Serialize and deserialize user
 passport.serializeUser((user, done) => done(null, user._id));
-passport.deserializeUser((_id, done) => {
-  const userFound = User.findById(_id);
-  done(null, userFound);
+
+passport.deserializeUser(async (_id, done) => {
+  try {
+    const userFound = await User.findById(_id);
+    done(null, userFound);
+  } catch (error) {
+    done(error, null);
+  }
 });
 
-const passportConfig = {
-  initialize: () => passport.initialize(),
-  session: () => passport.session(),
+// Middleware to check authentication
+const isAuthenticated = (req, res, next) => {
+  if (req.isAuthenticated()) {
+    console.log('req.session:', req.session);
+    return next();
+  }
+  res.status(401).json({ message: 'Unauthorized: Please log in first.' });
 };
 
-export default passportConfig;
+export { isAuthenticated };
+export default passport;
