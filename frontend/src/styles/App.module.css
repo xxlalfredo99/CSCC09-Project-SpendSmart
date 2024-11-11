@@ -1,16 +1,14 @@
-/* styles/App.module.css */
 .appContainer {
     display: flex;
   }
   
   .mainContent {
-    margin-left: 250px; /* Width of the sidebar */
+    margin-left: 250px; 
     padding: 20px;
     width: calc(100% - 250px);
     box-sizing: border-box;
   }
   
-  /* Responsive adjustments */
   @media (max-width: 768px) {
     .sidebar {
       width: 200px;
