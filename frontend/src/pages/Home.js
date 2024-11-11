@@ -1,15 +1,10 @@
-// src/pages/Home.js
 import React from 'react';
-import { usePage } from '../context/PageContext';
+import styles from '../styles/home.module.css';
 
 const Home = () => {
-  const { setActivePage } = usePage();
-
   return (
     <div>
-      <h1>Welcome to SpendSmart</h1>
-      <button onClick={() => setActivePage('Signin')}>Sign In</button>
-      <button onClick={() => setActivePage('Signup')}>Sign Up</button>
+      <h1 className={styles.welcome}>Welcome to SpendSmart</h1>
     </div>
   );
 };
