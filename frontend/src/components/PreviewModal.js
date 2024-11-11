@@ -3,6 +3,9 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import previewStyles from '../styles/previewModal.module.css';
 
+// Define your base URL (preferably using environment variables)
+const BASE_URL = process.env.BACKEND || 'http://localhost:4000'; // Replace with your actual backend URL
+
 const ensureYearInDate = (dateString) => {
   if (!dateString) return '';
 
@@ -120,7 +123,7 @@ const PreviewModal = ({ extractedData, loading, setShowPreview }) => {
     setIsSaving(true);
     try {
       const response = await axios.post(
-        'http://localhost:4000/api/transactions/save',
+        `${BASE_URL}/api/books`,
         { transactions: data },
         {
           withCredentials: true, 

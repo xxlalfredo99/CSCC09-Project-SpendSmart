@@ -5,14 +5,16 @@ import styles from '../styles/myBooksPage.module.css';
 const MyBooksPage = () => {
   const [books, setBooks] = useState([]);
 
+  // Define your base URL (preferably using environment variables)
+  const BASE_URL = process.env.BACKEND || 'http://localhost:4000'; // Replace with your actual backend URL
   useEffect(() => {
     const fetchBooks = async () => {
       try {
-        const response = await fetch('http://localhost:4000/api/books', { 
-            method: 'GET',
-            credentials: 'include',
-          });
-          
+        const response = await fetch(`${BASE_URL}/api/books`, {
+          method: 'GET',
+          credentials: 'include',
+        });
+
 
         if (!response.ok) {
           throw new Error('Failed to fetch books');
@@ -38,7 +40,7 @@ const MyBooksPage = () => {
           {books.map((book) => (
             <div key={book._id} className={styles.bookCard}>
               <img
-                src="images/book-cover.png" 
+                src="images/book-cover.png"
                 alt={`${book.bookName} cover`}
                 className={styles.bookImage}
               />

@@ -6,7 +6,7 @@ import PreviewModal from '../components/PreviewModal';
 import Sidebar from '../components/Sidebar';
 
 // Define your base URL (preferably using environment variables)
-const BASE_URL = process.env.REACT_APP_API_BASE_URL || 'http://localhost:4000'; // Replace with your actual backend URL
+const BASE_URL = process.env.BACKEND || 'http://localhost:4000'; // Replace with your actual backend URL
 
 const ExpenseTracking = () => {
   // State Variables

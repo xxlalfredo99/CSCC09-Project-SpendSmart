@@ -60,7 +60,7 @@ const PORT = process.env.PORT || 5000;
 if (process.env.NODE_ENV !== "test") {
   createServer(app).listen(PORT, function (err) {
     if (err) console.log(err);
-    else console.log("HTTP server on http://localhost:%s", PORT);
+    else console.log("HTTP server on port %s", PORT);
   });
 }
 
