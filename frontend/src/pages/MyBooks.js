@@ -1,11 +1,8 @@
 import React from 'react';
+import MyBooksPage from '../components/MyBooks';
 
 const MyBooks = () => {
-  return (
-    <div className="my-books">
-        {/* Additional content and components can be added here */}
-    </div>
-  );
+  return <MyBooksPage />;
 };
 
 export default MyBooks;

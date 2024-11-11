@@ -1,15 +1,17 @@
-import { createServer } from "http";
-import express from "express";
-import session from "express-session";
-import dotenv from "dotenv";
-import cors from "cors";
+import { createServer } from 'http';
+import express from 'express';
+import session from 'express-session';
+import dotenv from 'dotenv';
+import cors from 'cors';
 
-
-import authRoutes from "./routes/auth.mjs";
-import transactionRoutes from "./routes/transaction.mjs";
-import bookRoutes from "./routes/books.mjs";
-import budgetRoutes from "./routes/budgets.mjs";
 import passportConfig from "./configs/passport.mjs";
+
+import authRoutes from './routes/auth.mjs';
+import transactionRoutes from './routes/transaction.mjs';
+import bookRoutes from './routes/books.mjs';
+import budgetRoutes from './routes/budgets.mjs';
+import ocrRoutes from './routes/ocr.mjs';
+
 import cron from 'node-cron';
 import { refreshBudgetingsAmount } from './controllers/budgetingController.mjs';
 
@@ -32,19 +34,19 @@ app.use(
     saveUninitialized: true,
     cookie: {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: process.env.NODE_ENV === "prod",
       sameSite: "strict",
     },
   }),
 );
-
 app.use(passportConfig.initialize());
 app.use(passportConfig.session());
 
-app.use("/auth", authRoutes);
-app.use("/api/transactions", transactionRoutes);
+app.use('/auth', authRoutes);
+app.use('/api/transactions', transactionRoutes);
 app.use('/api/books', bookRoutes);
 app.use('/api/budgetings', budgetRoutes);
+app.use('/api/ocr', ocrRoutes);
 
 cron.schedule('0 0 * * *', async () => {
   console.log("Checking Budgetings that needed to be refreshed");
