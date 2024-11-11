@@ -9,8 +9,6 @@ export function BudgetingBars(props) {
     <div className = "budgetingBars">
       <div className={styles.goaltracking}>Goal Tracking</div>
       <div className="budgetBar">
-        {/* Conditionally render some text if no items exist yet, otherwise
-        render the list of items */}
         {budget === null ? (
           <h2>No budgets added yet, try adding some.</h2>
         ) : (
@@ -20,8 +18,6 @@ export function BudgetingBars(props) {
       </div>
       <div className={styles.budgettracking}>Budget Tracking</div>
       <div className="goalBar">
-        {/* Conditionally render some text if no items exist yet, otherwise
-        render the list of items */}
         {goal === null ? (
           <h2>No goals added yet, try adding some.</h2>
         ) : (

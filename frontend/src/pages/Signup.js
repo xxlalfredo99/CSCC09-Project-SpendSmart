@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
 import { signup } from "../api/api.mjs";
 import styles from '../styles/signup.module.css';
+import { usePage } from '../context/PageContext'; 
 
-const Signup = ({ onSignupSuccess }) => {
+const Signup = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [duplicatePassword, setDuplicatePassword] = useState('');
   const [age, setAge] = useState('');
+  const { setActivePage } = usePage(); 
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -23,8 +25,11 @@ const Signup = ({ onSignupSuccess }) => {
         alert(res.message);
       } else {
         alert(res.message);
-        onSignupSuccess();
+        setActivePage('Signin'); // Use context to change the page
       }
+    }).catch((error) => {
+      console.error("Signup error:", error);
+      alert("An error occurred during signup. Please try again.");
     });
   };
 

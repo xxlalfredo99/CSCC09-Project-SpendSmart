@@ -65,7 +65,6 @@ export const loginUser = async (req, res) => {
         return res.status(400).json({ message: 'Invalid credentials for user.' });
       }
 
-      // Create a session with Passport after successful login
       req.login(user, (err) => {
         if (err) {
           return res.status(500).json({ message: err.message });
@@ -79,7 +78,6 @@ export const loginUser = async (req, res) => {
 };
 
 export const logoutUser = async (req, res) => {
-  // Destroy the session with Passport after successful logout
   req.logout(function (err) {
     if (err) {
       return res.status(500).json({ message: 'Failed to logout.' });

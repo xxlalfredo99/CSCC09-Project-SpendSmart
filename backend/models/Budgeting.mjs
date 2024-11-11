@@ -1,3 +1,4 @@
+
 import mongoose from "../configs/db.mjs";
 
 const budgetingSchema = new mongoose.Schema({
