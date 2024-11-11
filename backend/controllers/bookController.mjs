@@ -1,19 +1,21 @@
-import Book from '../models/Book.mjs'; 
-import mongoose from 'mongoose';
+import Book from "../models/Book.mjs";
+import mongoose from "mongoose";
 
 export const getBooks = async (req, res) => {
   try {
     const userId = req.session.passport.user;
-    
+
     if (!userId) {
-      return res.status(401).json({ message: 'Unauthorized: User ID not found.' });
+      return res
+        .status(401)
+        .json({ message: "Unauthorized: User ID not found." });
     }
 
     let books = await Book.find({ ownerId: userId });
 
     if (books.length === 0) {
       const dailyExpensesBook = new Book({
-        bookName: 'Daily Expenses',
+        bookName: "Daily Expenses",
         ownerId: userId,
       });
 
@@ -25,8 +27,8 @@ export const getBooks = async (req, res) => {
 
     res.status(200).json({ books });
   } catch (error) {
-    console.error('Error fetching books:', error);
-    res.status(500).json({ message: 'Failed to fetch books.' });
+    console.error("Error fetching books:", error);
+    res.status(500).json({ message: "Failed to fetch books." });
   }
 };
 
@@ -34,12 +36,14 @@ export const createBook = async (req, res) => {
   try {
     const { bookName } = req.body;
     if (!bookName) {
-      return res.status(400).json({ message: 'Book name is required.' });
+      return res.status(400).json({ message: "Book name is required." });
     }
 
     const userId = req.session.passport.user;
     if (!userId) {
-      return res.status(401).json({ message: 'Unauthorized: User ID not found.' });
+      return res
+        .status(401)
+        .json({ message: "Unauthorized: User ID not found." });
     }
 
     const newBook = new Book({
@@ -48,10 +52,12 @@ export const createBook = async (req, res) => {
     });
 
     await newBook.save();
-    res.status(201).json({ message: 'Book created successfully.', book: newBook });
+    res
+      .status(201)
+      .json({ message: "Book created successfully.", book: newBook });
   } catch (error) {
-    console.error('Error creating book:', error);
-    res.status(500).json({ message: 'Failed to create book.' });
+    console.error("Error creating book:", error);
+    res.status(500).json({ message: "Failed to create book." });
   }
 };
 
@@ -61,28 +67,30 @@ export const updateBook = async (req, res) => {
     const { bookName } = req.body;
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
-      return res.status(400).json({ message: 'Invalid book ID.' });
+      return res.status(400).json({ message: "Invalid book ID." });
     }
 
     const userId = req.session.passport.user;
     if (!userId) {
-      return res.status(401).json({ message: 'Unauthorized: User ID not found.' });
+      return res
+        .status(401)
+        .json({ message: "Unauthorized: User ID not found." });
     }
 
     const book = await Book.findOneAndUpdate(
       { _id: id, ownerId: userId },
       { bookName },
-      { new: true }
+      { new: true },
     );
 
     if (!book) {
-      return res.status(404).json({ message: 'Book not found.' });
+      return res.status(404).json({ message: "Book not found." });
     }
 
-    res.status(200).json({ message: 'Book updated successfully.', book });
+    res.status(200).json({ message: "Book updated successfully.", book });
   } catch (error) {
-    console.error('Error updating book:', error);
-    res.status(500).json({ message: 'Failed to update book.' });
+    console.error("Error updating book:", error);
+    res.status(500).json({ message: "Failed to update book." });
   }
 };
 
@@ -91,23 +99,25 @@ export const deleteBook = async (req, res) => {
     const { id } = req.params;
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
-      return res.status(400).json({ message: 'Invalid book ID.' });
+      return res.status(400).json({ message: "Invalid book ID." });
     }
 
     const userId = req.session.passport.user;
     if (!userId) {
-      return res.status(401).json({ message: 'Unauthorized: User ID not found.' });
+      return res
+        .status(401)
+        .json({ message: "Unauthorized: User ID not found." });
     }
 
     const book = await Book.findOneAndDelete({ _id: id, ownerId: userId });
 
     if (!book) {
-      return res.status(404).json({ message: 'Book not found.' });
+      return res.status(404).json({ message: "Book not found." });
     }
 
-    res.status(200).json({ message: 'Book deleted successfully.' });
+    res.status(200).json({ message: "Book deleted successfully." });
   } catch (error) {
-    console.error('Error deleting book:', error);
-    res.status(500).json({ message: 'Failed to delete book.' });
+    console.error("Error deleting book:", error);
+    res.status(500).json({ message: "Failed to delete book." });
   }
 };
