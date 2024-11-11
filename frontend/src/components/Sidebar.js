@@ -2,6 +2,7 @@
 import React from 'react';
 import { usePage } from '../context/PageContext';
 import styles from '../styles/sidebar.module.css';
+import { signout } from '../api/api.mjs';
 
 const Sidebar = ({ onLogout }) => {
   const { activePage, setActivePage } = usePage();

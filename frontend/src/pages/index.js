@@ -21,9 +21,9 @@ function App() {
       case 'Home':
         return <Home />;
       case 'Signup':
-        return <Signup />;
+        return <Signup onSignupSuccess={() => setActivePage('Signin')} />;
       case 'Signin':
-        return <Signin />;
+        return <Signin onLoginSuccess={() => setActivePage('Dashboard')} />;
       case 'Dashboard':
         return <Dashboard />;
       case 'ExpenseTracking':

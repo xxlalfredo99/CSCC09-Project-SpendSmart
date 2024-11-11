@@ -1,4 +1,3 @@
-
 import Budgeting from '../models/Budgeting.mjs';
 import Book from '../models/Book.mjs';
 
@@ -43,9 +42,7 @@ export const createBudgeting = async (req, res) => {
 
 export const getBudgets = async (req, res) => {
   try {
-    if (!("relatedBookId" in req.body))
-      return res.status(400).end("relatedBookId is missing");
-    const relatedBookId = req.body.relatedBookId;
+    const relatedBookId = req.params.relatedBookId;
     const book = await Book.findById(relatedBookId);
     if (!book) {
       return res.status(404).json({ message: 'Book not found' });
@@ -60,9 +57,7 @@ export const getBudgets = async (req, res) => {
 
 export const getBudget = async (req, res) => {
   try {
-    if (!("relatedBookId" in req.body))
-      return res.status(400).end("relatedBookId is missing");
-    const relatedBookId = req.body.relatedBookId;
+    const relatedBookId = req.params.relatedBookId;
     const book = await Book.findById(relatedBookId);
     if (!book) {
       return res.status(201).status(404).json({ message: 'Book not found' });
@@ -77,9 +72,7 @@ export const getBudget = async (req, res) => {
 
 export const getGoals = async (req, res) => {
   try {
-    if (!("relatedBookId" in req.body))
-      return res.status(400).end("relatedBookId is missing");
-    const relatedBookId = req.body.relatedBookId;
+    const relatedBookId = req.params.relatedBookId;
     const book = await Book.findById(relatedBookId);
     if (!book) {
       return res.status(404).json({ message: 'Book not found' });
@@ -94,9 +87,7 @@ export const getGoals = async (req, res) => {
 
 export const getGoal = async (req, res) => {
   try {
-    if (!("relatedBookId" in req.body))
-      return res.status(400).end("relatedBookId is missing");
-    const relatedBookId = req.body.relatedBookId;
+    const relatedBookId = req.params.relatedBookId;
     const book = await Book.findById(relatedBookId);
     if (!book) {
       return res.status(404).json({ message: 'Book not found' });
@@ -168,6 +159,27 @@ export const deleteBudgeting = async (req, res) => {
       return res.status(405).json({ message: 'Budgeting not found' });
     }
     res.status(200).json({ message: 'Budgeting deleted successfully' });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+export const refreshBudgetingsAmount = async () => {
+  try {
+    let counterRefresh = 0;
+    const date = Date();
+    const month = date.getMonth();
+    const day = date.getDate();
+
+    const budgetings = await Budgeting.find({});
+    budgetings.forEach(async function (budgeting){
+      if ((budgeting.refreshTime == "Monthly" && day == 1) || (budgeting.refreshTime == "Yearly" && month == 0 && day == 1)){
+        budgeting.currentAmount = 0;
+        await budgeting.save();
+        counterRefresh++;
+      }
+    });
+    return { message: "Budgetings have been Refreshed", counterRefresh };
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

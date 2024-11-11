@@ -4,49 +4,32 @@ import { compare } from 'bcrypt';
 import User from '../models/User.mjs';
 
 passport.use(
-  new LocalStrategy(
-    { usernameField: 'email' }, 
-    async (email, password, done) => {
-      try {
-        const user = await User.findOne({ email });
+  new LocalStrategy((email, password, done) => {
+    const user = User.findOne({ email });
 
-        if (!user) {
-          return done(null, false, { message: 'User not found.' });
-        }
-
-        const isMatch = await compare(password, user.password);
-
-        if (!isMatch) {
-          return done(null, false, { message: 'Invalid credentials.' });
-        }
-
-        return done(null, user);
-      } catch (error) {
-        console.error('Error in LocalStrategy:', error);
-        return done(error);
-      }
+    if (!user) {
+      return res.status(404).json({ message: 'User not found.' });
     }
-  )
+
+    const isMatch = compare(password, user.password);
+
+    if (!isMatch) {
+      return res.status(400).json({ message: 'Invalid credentials.' });
+    }
+    return done(null, user);
+  })
 );
 
-passport.serializeUser((user, done) => done(null, user._id));
 
-passport.deserializeUser(async (_id, done) => {
-  try {
-    const userFound = await User.findById(_id);
-    done(null, userFound);
-  } catch (error) {
-    done(error, null);
-  }
+passport.serializeUser((user, done) => done(null, user._id));
+passport.deserializeUser((_id, done) => {
+  const userFound = User.findById(_id);
+  done(null, userFound);
 });
 
-const isAuthenticated = (req, res, next) => {
-  if (req.isAuthenticated()) {
-    console.log('req.session:', req.session);
-    return next();
-  }
-  res.status(401).json({ message: 'Unauthorized: Please log in first.' });
+const passportConfig = {
+  initialize: () => passport.initialize(),
+  session: () => passport.session(),
 };
 
-export { isAuthenticated };
-export default passport;
+export default passportConfig;
