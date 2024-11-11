@@ -161,6 +161,32 @@ describe("Testing API", function () {
     });
   });
 
+  describe("GET /auth/user/", function () {
+    it("should return 200 after getting the user info of testuser1", function (done) {
+      agentUser1.get("/auth/user/").end((err, res) => {
+        expect(res).to.have.status(200);
+        done();
+      });
+    });
+
+    it("should return 200 after getting the user info of testuser2", function (done) {
+      agentUser2.get("/auth/user/").end((err, res) => {
+        expect(res).to.have.status(200);
+        done();
+      });
+    });
+
+    it("should return 401 for a not logged in user", function (done) {
+      chai.request
+        .execute(server)
+        .get("/auth/user/")
+        .end((err, res) => {
+          expect(res).to.have.status(401);
+          done();
+        });
+    });
+  });
+
   describe("POST /api/books/", function () {
     it("should return 201 after creating a Book with name 'Tester'", function (done) {
       agentUser1
