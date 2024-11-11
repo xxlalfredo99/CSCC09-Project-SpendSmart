@@ -1,5 +1,5 @@
 function send(method, url, data){
-    return fetch(`${process.env.BACKEND}${url}`, {
+    return fetch(`${process.env.NEXT_PUBLIC_BACKEND}${url}`, {
         method: method,
         headers: {"Content-Type": "application/json"},
         body: (data)? JSON.stringify(data): null,
@@ -8,11 +8,11 @@ function send(method, url, data){
 }
 
 export function getUserId() {
-  return '6730cf9350ecf132bdd0c8e8';
+  return Promise.resolve('6730cf9350ecf132bdd0c8e8');
 }
 
 export function getBookId() {
-  return '6731259687fa86755d65c54b';
+  return Promise.resolve('6731259687fa86755d65c54b');
 }
 
 export function addBook(bookName, userId) {

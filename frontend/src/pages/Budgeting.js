@@ -4,24 +4,33 @@ import styles from '../styles/Budgeting.module.css';
 import { AddBudgetingForm } from '../components/AddBugetingForm.js';
 import { BudgetingBars } from "../components/Budgeting.js"
 
-import { getBudget, getGoal, addBudgeting, deleteBudgeting, getUserBooks } from "../api/api.mjs";
+import { getBudget, getGoal, addBudgeting, deleteBudgeting, getUserId, getBookId } from "../api/api.mjs";
 
 const Budgeting = () => {
 
   const [budget, setBudget] = useState(null);
   const [goal, setGoal] = useState(null);
-  const [books, setBooks] = useState([]);
+  const [relatedBookId, setRelatedBookId] = useState(null);
+  const [userId, setUserId] = useState(null);
   const [showAddBudgetingForm, setAddBudgetingForm] = useState(false);
 
   useEffect(() => {
-    getBudget().then(setBudget);
-    getGoal().then(setGoal);
-    getUserBooks().then(setBooks);
+    getBookId().then(setRelatedBookId);
+    getUserId().then(setUserId);
+  }, [])
+
+  useEffect(() => {
+    if(relatedBookId){
+      getBudget(relatedBookId).then(setBudget);
+      getGoal(relatedBookId).then(setGoal);
+    }
   }, [])
 
   const refreshBudgetAndGoal = () => {
-    getBudget().then(setBudget);
-    getGoal().then(setGoal);
+    if(relatedBookId){
+      getBudget(relatedBookId).then(setBudget);
+      getGoal(relatedBookId).then(setGoal);
+    }
   }
 
   const handleAddButtonClick = () => {
@@ -34,7 +43,7 @@ const Budgeting = () => {
         {showAddBudgetingForm ? "Back": "Add a budget/goal"}
       </button>
       {showAddBudgetingForm && 
-        <AddBudgetingForm addBudgeting ={(budgetingType, goalAmount, refreshTime, relatedBookId, userId)=>addBudgeting(budgetingType, goalAmount, refreshTime, relatedBookId, userId).then(refreshBudgetAndGoal)}/>
+        <AddBudgetingForm relatedBookId={relatedBookId} userId={userId} addBudgeting ={(budgetingType, goalAmount, refreshTime, relatedBookId, userId)=>addBudgeting(budgetingType, goalAmount, refreshTime, relatedBookId, userId).then(refreshBudgetAndGoal)}/>
       }
       {!showAddBudgetingForm && 
         <BudgetingBars budget={budget} goal={goal} deleteBudgeting={(budgetingId) => deleteBudgeting(budgetingId).then(refreshBudgetAndGoal)}/>

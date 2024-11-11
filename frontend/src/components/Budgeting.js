@@ -14,10 +14,7 @@ export function BudgetingBars(props) {
         {budget === null ? (
           <h2>No budgets added yet, try adding some.</h2>
         ) : (
-          <BudgetCheckingBar
-            budget={budget}
-            deleteBudgeting={deleteBudgeting}
-          />
+          <BudgetCheckingBar budget={budget} deleteBudgeting={deleteBudgeting}/>
         )
         }
       </div>
@@ -28,10 +25,7 @@ export function BudgetingBars(props) {
         {goal === null ? (
           <h2>No goals added yet, try adding some.</h2>
         ) : (
-          <GoalTrackingBar
-            goal={goal}
-            deleteBudgeting={deleteBudgeting}
-          />
+          <GoalTrackingBar goal={goal} deleteBudgeting={deleteBudgeting}/>
         )
         }
       </div>

@@ -10,6 +10,11 @@ export function AddBudgetingForm(props) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    console.log(`budgetingType: ${budgetingType}\n`);
+    console.log(`goalAmount: ${goalAmount}\n`);
+    console.log(`refreshTime: ${refreshTime}\n`);
+    console.log(`relatedBookId: ${relatedBookId}\n`);
+    console.log(`userId: ${userId}\n`);
 
     addBudgeting(budgetingType, goalAmount, refreshTime, relatedBookId, userId).then(function(){
       e.target.reset();
