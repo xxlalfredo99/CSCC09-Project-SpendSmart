@@ -15,12 +15,12 @@ describe("Testing API", function () {
   let agentUser2;
   let userId1;
   let userId2;
-  let fakeUserId = '672fef1ddb14be79b812e562'
+  let fakeUserId = "672fef1ddb14be79b812e562";
   let bookId1;
-  let fakeBookId = '672feec21184d7c56202adeb';
+  let fakeBookId = "672feec21184d7c56202adeb";
   let changeAmount = 200;
   let budgetingId1;
-  let fakeBudgetingId = '672ffac2b309fe92108249d0';
+  let fakeBudgetingId = "672ffac2b309fe92108249d0";
 
   const testUsers = [
     { name: "testuser1", email: "1@gmail.com", password: "testpassword1" },
@@ -37,7 +37,7 @@ describe("Testing API", function () {
     console.log("Server started");
   });
 
-  after(async function() {
+  after(async function () {
     this.timeout(10000);
 
     server.close();
@@ -50,14 +50,14 @@ describe("Testing API", function () {
 
     // Flush the databases
     await User.deleteMany({});
-    console.log('User collection cleared');
+    console.log("User collection cleared");
     await Book.deleteMany({});
-    console.log('Book collection cleared');
+    console.log("Book collection cleared");
     await Budgeting.deleteMany({});
-    console.log('Budgeting collection cleared');
+    console.log("Budgeting collection cleared");
     await mongoose.connection.close();
-    console.log('MongoDB connection closed');
-});
+    console.log("MongoDB connection closed");
+  });
 
   describe("POST /auth/signup/", function () {
     it("should register testuser1 successfully", function (done) {
@@ -215,7 +215,7 @@ describe("Testing API", function () {
           done();
         });
     });
-    
+
     it("should return 402 when bookName is missing", (done) => {
       agentUser1
         .post("/api/books/")
@@ -234,8 +234,7 @@ describe("Testing API", function () {
     it("should return 201 after suceed to get the books of agentUser1", function (done) {
       agentUser1
         .get(`/api/books/${userId1}`)
-        .send({
-        })
+        .send({})
         .end((err, res) => {
           expect(res).to.have.status(201);
           done();
@@ -247,8 +246,7 @@ describe("Testing API", function () {
     it("should return 201 after suceed to get the book of 'Tester'", function (done) {
       agentUser1
         .get(`/api/books/${bookId1}`)
-        .send({
-        })
+        .send({})
         .end((err, res) => {
           expect(res).to.have.status(201);
           done();
@@ -261,9 +259,9 @@ describe("Testing API", function () {
       agentUser1
         .post("/api/budgetings/")
         .send({
-          budgetingType: 'Budget',
+          budgetingType: "Budget",
           goalAmount: 3000,
-          refreshTime: 'Monthly',
+          refreshTime: "Monthly",
           relatedBookId: bookId1,
           userId: userId1,
         })
@@ -289,7 +287,7 @@ describe("Testing API", function () {
           done();
         });
     });
-    
+
     it("should return 403 after forbiddened to add the Budgeting", (done) => {
       agentUser1
         .post("/api/budgetings/")
@@ -365,7 +363,7 @@ describe("Testing API", function () {
           done();
         });
     });
-    
+
     it("should return 403 after forbiddened to add the Budgeting", (done) => {
       agentUser1
         .patch("/api/budgetings/")

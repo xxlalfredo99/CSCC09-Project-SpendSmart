@@ -5,22 +5,22 @@ const ensureYearInDate = (dateString) => {
   if (!yearRegex.test(dateString)) {
     const parts = dateString.trim().split(/[-\/\.]/);
     if (parts.length === 2) {
-      dateString += '-2024';
+      dateString += "-2024";
     } else if (parts.length === 1) {
-      dateString += '-01-2024';
+      dateString += "-01-2024";
     } else {
-      return '2024-01-01';
+      return "2024-01-01";
     }
   }
 
   const date = new Date(dateString);
-  if (isNaN(date)) return '';
+  if (isNaN(date)) return "";
 
-  return date.toISOString().split('T')[0];
+  return date.toISOString().split("T")[0];
 };
 
 const API_KEY = process.env.GEMINI_API_KEY || process.env.API_KEY;
-const MODEL_ID = process.env.MODEL_ID || "gemini-1.5-flash"; 
+const MODEL_ID = process.env.MODEL_ID || "gemini-1.5-flash";
 
 const genAI = new GoogleGenerativeAI(API_KEY);
 
@@ -33,7 +33,7 @@ const processOcrDataWithGemini = async ({ text, prompt }) => {
     let generatedText = result.response.text();
     console.log("Raw generated text from AI:", generatedText);
 
-    generatedText = generatedText.replace(/```json|```/g, '').trim();
+    generatedText = generatedText.replace(/```json|```/g, "").trim();
 
     let parsedData;
     try {

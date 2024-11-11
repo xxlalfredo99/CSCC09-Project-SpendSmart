@@ -1,24 +1,23 @@
-import Tesseract from 'tesseract.js';
-import fs from 'fs';
-import processOcrDataWithGemini from '../utils/geminiHelper.js';
+import Tesseract from "tesseract.js";
+import fs from "fs";
+import processOcrDataWithGemini from "../utils/geminiHelper.js";
 
 export const formatExtractedData = (ocrData) => {
-  return ocrData.map(item => ({
-    vendor: item.vendor || 'Unknown Vendor',
+  return ocrData.map((item) => ({
+    vendor: item.vendor || "Unknown Vendor",
     amount: parseFloat(item.amount) || 0,
-    date: item.date || 'YYYY/MM/DD',
+    date: item.date || "YYYY/MM/DD",
   }));
 };
-
 
 export const uploadAndExtract = async (req, res) => {
   try {
     const file = req.file;
     if (!file) {
-      return res.status(400).json({ message: 'No file uploaded' });
+      return res.status(400).json({ message: "No file uploaded" });
     }
 
-    const extractedText = await Tesseract.recognize(file.path, 'eng', {
+    const extractedText = await Tesseract.recognize(file.path, "eng", {
       logger: (m) => console.log(m),
     });
 
@@ -31,7 +30,7 @@ export const uploadAndExtract = async (req, res) => {
 
     res.status(200).json({ finalData });
   } catch (error) {
-    console.error('Error processing OCR:', error);
+    console.error("Error processing OCR:", error);
     res.status(500).json({ message: error.message });
   } finally {
     if (req.file && fs.existsSync(req.file.path)) {
