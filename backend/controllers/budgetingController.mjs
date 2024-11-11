@@ -60,7 +60,7 @@ export const getBudget = async (req, res) => {
     const relatedBookId = req.params.relatedBookId;
     const book = await Book.findById(relatedBookId);
     if (!book) {
-      return res.status(201).status(404).json({ message: 'Book not found' });
+      return res.status(404).json({ message: 'Book not found' });
     }
     
     const budget = await Budgeting.findOne({ relatedBookId: relatedBookId, budgetingType: "Budget" }).sort({ dateCreated: 1 });
